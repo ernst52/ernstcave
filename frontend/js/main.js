@@ -10,7 +10,7 @@ fetch(".../markdowns/content.md")
 
 const kiss = document.querySelector('.kiss');
 const errorDOM = document.querySelector('.errorDisplay');
-const jour = document.getElementById("jour")
+const jour = document.getElementById("jour");
 
 async function loadMarkdown(){
     try{
