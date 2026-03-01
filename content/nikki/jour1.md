@@ -1,3 +1,9 @@
+---
+title: First ever journal
+date: 2026-02-27
+tags: N/A
+preview: So this is my very first journal on this website, it'll be here FOR NOW.
+---
 ## First ever journal - 2/27/26
 
 So this is my very first journal on this website, it'll be here FOR NOW. Still in like early early early like probably Estruscan era type shit but my main goal is 1800s era lol. Rn 0 JS 0 nothing just plain HTML and CSS, and my knowledge are still vague. Big journey is coming up but lets see if I'm gonna abanon it or not. I spend my whole day making this skeleton just bare minimum to put basic stuff here. And yeah I think I'm migrating from my private discord server when this website is operational enough. I'm putting it here as a placeholder for now until I fully developed a blog system. This website will "probably" be my main testing ground for technologies which will be implemented on my main project. And my god this font is so fucking hard to read I think I'll change it soon, and yeah backend will be coming

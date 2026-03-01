@@ -2,44 +2,39 @@
     "entries":[
         {
             "id": 1,
-            "slug": "x",
+            "slug": "bs1",
             "title": "Kaguya molested a bamboo today!",
-            "date": "2/28/42",
+            "date": "2042-02-28",
             "preview": "ta ta ta take take take omg kaguya molested a fucking bamboo! wow wow wow wow wow WOW!",
             "tags": "xx"
         },
         {
             "id": 2,
-            "slug": "x",
+            "slug": "bs2",
             "title": "I got fired over a jellyfish",
-            "date": "5/12/58",
+            "date": "2058-05-12",
             "preview": "Bro it's a fucking jellyfish it can't be that serious.",
             "tags": "xx"
         },
         {
             "id": 3,
-            "slug": "x",
+            "slug": "bs3",
             "title": "I'm now unemployed",
-            "date": "8/12/58",
+            "date": "2058-05-14",
             "preview": "Umployed now lol. I'm back to my dad's farm working with cows. Great.",
             "tags": "xx"
         },
         {
             "id": 4,
-            "slug": "jour1",
-            "title": "First ever journal",
-            "date": "2/27/26",
-            "preview": "So this is my very first journal on this website, it'll be here FOR NOW.",
-            "tags": "xx"
+            "slug": "jour1"
         },
         {
             "id": 5,
-            "slug": "jour2",
-            "title": "Journal basic system now working!!!",
-            "date": "2/28/26",
-            "preview": "It was a very very lazy day but I think I learned alot? I dunno but I'm happy that this thing is kidna functional now.",
-            "tags": "xx"
-        }
-        
+            "slug": "jour2"
+        } ,
+        {
+            "id": 6,
+            "slug": "jour3"
+        } 
     ]   
 }

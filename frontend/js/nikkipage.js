@@ -10,7 +10,10 @@ async function loadNikki(){
     try{
         const res = await fetch(`../../../content/nikki/${slug}.md`);
         if (!res.ok) throw new Error('Nikki not found LOL');
-        const nikki = await res.text();
+        const raw = await res.text();
+        const parts = raw.split('---'); //Becomes array like ---> ["", "format", "real md"]
+        const nikki = parts[2];
+        
         nikkientry.innerHTML = marked.parse(nikki);
     }
     catch(err){
@@ -21,7 +24,7 @@ async function loadNikki(){
 function displayError(message){
      
      nikkientry.textContent = '';
-     
+
      const errorText= document.createElement('h1');
      const errorImg = document.createElement('img');
 
