@@ -1,0 +1,104 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@font-face {
+  font-family: "xolonium";
+  src: url("../assets/fonts/Xolonium-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+    font-family: "xolonium", sans-serif;
+    color: white;
+
+    background-image: 
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url("../assets/img/ui/bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;  
+    box-sizing: border-box;
+}
+
+.layout{
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    min-height: 100vh;  
+    gap: 15px;
+}
+
+img{
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: .625rem;
+}
+
+#title{
+    margin: 10px;
+    text-align: center;
+}
+
+#back{
+    font-family: "xolonium", sans-serif;
+    color: white;
+    margin: 10px;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+}
+
+.content{
+    padding: 20px 20px;
+    background-color: #262629;
+    width: 700px;
+    height: 800px;
+    border-radius: .625rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.nikkicontent{
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#nikkientry{
+    margin: 0px 10px;
+}
+
+.markdown-body {
+  font-family: "xolonium", sans-serif !important;
+  background: transparent !important;
+}
+
+.markdown-body p{
+  text-indent: 2em;
+}
+
+.markdown-body * {
+  font-family: inherit;
+  background: inherit;
+}
+
+.errorDisplay{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+}
+
+.errorDisplay img{
+    width: 75%;
+    margin-top: 70px;
+}

@@ -68,18 +68,31 @@ img{
 .nikki-list{
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 20px;
+    padding: 10px;
+}
+
+#loader{
+    display: none;
 }
 
 .nikki-card{
     display: flex;
     flex-direction: column;
-    background-color: #1b1b29;
+    background-color: #11111b;
     display: block;
     text-decoration: none;
     color: inherit;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    transition: 0.2s;
 }
 
+.nikki-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.55);
+}
+
+/* NC = Nikki card */
 .NC-title{
     padding: 10px 10px;
     background-image:
