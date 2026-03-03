@@ -1,7 +1,7 @@
 ---
 title: First ever journal
 date: 2026-02-27
-tags: N/A
+tags: ["dev","bullshit"]
 preview: So this is my very first journal on this website, it'll be here FOR NOW.
 ---
 ## First ever journal - 2/27/26

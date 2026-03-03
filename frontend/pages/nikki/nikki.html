@@ -8,25 +8,61 @@
   </head>
   <body>
     <main class="layout">
+      <!-- LEFT SIDE PANEL -->
+      <section class="leftpanel">
+        <div class="filterpanel">
+          <h1 id="title">Filters</h1>
+          <h2>Sort by</h2>
+          <div class="sortnav">
+            <h3>Order</h3>
+            <div class="tagBtn-list">
+              <button class ="sort-btn" data-sort="newest" type="button" id="newestBtn">Newest</button>
+              <button class ="sort-btn" data-sort="oldest" type="button">Oldest</button>
+            </div>
+            <h3>Tags</h3>
+            <div class="tagBtn-list">
+              <button class ="tag-btn" data-tag="all" type="button" id="allBtn">All</button>
+              <button class ="tag-btn" data-tag="dev" type="button">Dev</button>
+              <button class ="tag-btn" data-tag="life" type="button">Life</button>
+              <button class ="tag-btn" data-tag="bullshit" type="button">Bullshit</button>
+              <button class ="tag-btn" data-tag="test" type="button">Test</button>
+              <button class ="tag-btn" data-tag="drawing" type="button">Drawing</button>
+              <button class ="tag-btn" data-tag="learning" type="button">Learning</button>
+            </div>
+          </div>
+        </div>
+        <div class="underfilterpanel">
+          <img src = "https://cdn.discordapp.com/attachments/568078385050550282/1478289700639998003/Gynyw_kaUAA40ex.png?ex=69a7dc11&is=69a68a91&hm=510b35143936ee515f16184796ffab03d1a0f93ae92f0eea49d74067bf66bc82&">
+          <p>What ever bullshit here just to prevent things from going blank.</p>
+        </div>
+      </section>
+
       <!-- MAIN CONTENT -->
       <section class="content">
         <h1 id="title">Nikki</h1>
         <div class="nikki-list">
-          <p id="loader">Loading...</p>  
+          <p id="loader">Loading...</p>
         </div>
         <h1><a href="../../home.html" id="back">GO BACK</a></h1>
       </section>
     </main>
     <!-- CARD SAMPLE
     <a class="nikki-card" href="../../404.html">
-                    <div class="NC-title">
-                        <h2>Kaguya molested a bamboo today!</h2>
-                        <p class="NC-date">2/28/26</p>
-                    </div>
-                    <div class="NC-content">
-                        <p style="text-indent: 2em;">ta ta ta take take take omg kaguya molested a fucking bamboo! wow wow wow wow wow WOW!</p>
-                    </div>
-                </a>
+            <div class="NC-title">
+              <h2>Kaguya molested a bamboo today!</h2>
+              <p class="NC-date">2/28/26</p>
+            </div>
+            <div class="NC-content">
+              <p style="text-indent: 2em">
+                ta ta ta take take take omg kaguya molested a fucking bamboo!
+                wow wow wow wow wow WOW!
+              </p>
+              <ul class="NC-taglist">
+                <li class="NC-tag">Bullshit</li>
+                <li class="NC-tag">Test</li>
+              </ul>
+            </div>
+          </a>
     -->
     <script src="../../js/nikki.js"></script>
   </body>

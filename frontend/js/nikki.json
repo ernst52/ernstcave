@@ -6,7 +6,7 @@
             "title": "Kaguya molested a bamboo today!",
             "date": "2042-02-28",
             "preview": "ta ta ta take take take omg kaguya molested a fucking bamboo! wow wow wow wow wow WOW!",
-            "tags": "xx"
+            "tags": ["bullshit","test"]
         },
         {
             "id": 2,
@@ -14,7 +14,7 @@
             "title": "I got fired over a jellyfish",
             "date": "2058-05-12",
             "preview": "Bro it's a fucking jellyfish it can't be that serious.",
-            "tags": "xx"
+            "tags": ["bullshit","test"]
         },
         {
             "id": 3,
@@ -22,7 +22,7 @@
             "title": "I'm now unemployed",
             "date": "2058-05-14",
             "preview": "Umployed now lol. I'm back to my dad's farm working with cows. Great.",
-            "tags": "xx"
+            "tags": ["bullshit","test"]
         },
         {
             "id": 4,
@@ -35,6 +35,10 @@
         {
             "id": 6,
             "slug": "jour3"
+        },
+        {
+            "id": 7,
+            "slug": "jour4"
         } 
     ]   
 }

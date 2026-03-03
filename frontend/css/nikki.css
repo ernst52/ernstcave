@@ -55,9 +55,76 @@ img{
     left: 20px;
 }
 
+.leftpanel{
+    width: 300px;
+    height: 800px;
+    border-radius: .625rem;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.filterpanel{
+    padding: 20px 20px;
+    background-color: #1f1f27;
+    border-radius: .625rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.underfilterpanel{
+    padding: 20px 20px;
+    background-color: #1f1f27;
+    border-radius: .625rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+}
+
+.sortnav{
+    display:flex;
+    flex-direction: column;
+    margin: 10px 0;
+    gap: 5px;
+}
+
+.tagBtn-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag-btn{
+    background: none;
+    border: 2px solid #6491e4;
+    border-radius: .5rem;
+    padding: .375rem;
+    outline: none;
+    font-family: inherit;
+    font-size: .7rem;
+    color: #6491e4;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/*example: button.classList.toggle("tag-btnClicked");*/
+.tag-btn:hover,
+.tag-btnClicked {
+    background: #6491e4;
+    border: 2px solid #6491e4;
+    color: #fff;
+}
+
+/* MAIN PANEL */
 .content{
     padding: 20px 20px;
-    background-color: #262629;
+    background-image:
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0,0,0,0.7)),
+    url("../assets/img/ui/nikkibg.jpg");
+    background-size: 175%;
+    background-position: center;
+    background-repeat: no-repeat;  
     width: 700px;
     height: 800px;
     border-radius: .625rem;
@@ -70,6 +137,11 @@ img{
     flex-direction: column;
     gap: 20px;
     padding: 10px;
+    height: 700px; 
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #505069 transparent;
 }
 
 #loader{
@@ -79,12 +151,13 @@ img{
 .nikki-card{
     display: flex;
     flex-direction: column;
-    background-color: #11111b;
+    background: linear-gradient(to bottom, #11111b, #1e1e2e);
     display: block;
     text-decoration: none;
     color: inherit;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.342);
     transition: 0.2s;
+    border-radius: .625rem;
 }
 
 .nikki-card:hover{
@@ -96,11 +169,13 @@ img{
 .NC-title{
     padding: 10px 10px;
     background-image:
-    linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.7)),
+    linear-gradient(rgba(44, 44, 44, 0.9), rgba(0,0,0,0.7)),
     url("../assets/img/ui/nctitle.jpg");
     background-size: cover;
     background-position: center;
     display: flex;
+    color: #e4e4e4;
+    border-radius: .625rem .625rem 0 0;
 }
 
 .NC-date{
@@ -110,4 +185,25 @@ img{
 
 .NC-content{
     padding: 10px 10px;
+    margin: 0px 10px;
+    color: rgb(218, 218, 218);
+
+}
+
+.NC-taglist{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.NC-tag{
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    background-color: #2a475e;
+    padding: .3rem .6rem;
+    border-radius: .4rem;
+    font-size: .8rem;
 }

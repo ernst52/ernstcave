@@ -2,12 +2,22 @@
 document.addEventListener("DOMContentLoaded", () => {
   const cardlist = document.querySelector(".nikki-list");
   const loader = document.getElementById("loader");
+  const tagBtns = document.querySelectorAll(".tag-btn"); //Use SelectorAll alright? for all class with corresponding name
+  const sortBtns = document.querySelectorAll(".sort-btn");
+  const allBtn = document.getElementById("allBtn");
+  const newestBtn = document.getElementById("newestBtn");
+
+  // sortBtns.classList.add("tag-btn"); THIS DOES NOT WORK! .querySelectorAll RETURNS NODE LIST NOT OBJECT
+  sortBtns.forEach((sBtn) => {
+    sBtn.classList.add("tag-btn");
+  });
 
   loadNikkicards();
 
   // FETCHING AND STUFF LITERAL MAIN DATA FETCHER
   async function loadNikkicards() {
     try {
+      // FETCHING
       loader.style.display = "block";
 
       const res = await fetch("../../js/nikki.json");
@@ -16,12 +26,81 @@ document.addEventListener("DOMContentLoaded", () => {
       const entries = data.entries; // Note: data.entires(this thing is from json file not to be confused with new const entries)
       console.log(entries); // test
 
-      const fullEntries = await Promise.all( //await Promise or else it'll feed [promise, promise, promise] into displayNikkis()
+      const fullEntries = await Promise.all(
+        //await Promise or else it'll feed [promise, promise, promise] into displayNikkis()
         entries.map(loadEntryFromMarkdown), // Manipulate each array 1 2 3
       );
-      
-      displayNikkis(fullEntries);
 
+      console.log(fullEntries); // Test
+
+      // FILTER AND LOAD FEATURE!!!
+      let activeTag = "all";
+      let activeSort = "newest"; //These are for centralized data, before this it was trapped in each private function(forEach) and were doing things on themself
+      // I mean yeah everything and logic was inside each buttons not the new function below  
+
+      tagBtns.forEach((btn) => {
+        btn.addEventListener("click", (event) => {
+          //btn is private btw.                                                                           //Ex. data-lol = dataset.lol
+          activeTag = event.currentTarget.dataset.tag; // This thing came from data-tag="all" in html file. Its data-tag which means dataset.tag
+                                                                                                                
+
+          //Unclick other stuff when clicking again
+          tagBtns.forEach((b) => {
+            return b.classList.remove("tag-btnClicked");
+          });
+
+          event.currentTarget.classList.add("tag-btnClicked"); //currentTarget is limited to event stuff only!
+
+          applyFilterAndSort(); // Wonder why no var being passes down? because applyfilter function is also inside loadnikkis! 
+        });                                                                              // JS lets inner functions access variables from their parent function.
+      });
+
+      sortBtns.forEach((btn) => {
+        btn.addEventListener("click", (event) => {
+          activeSort = event.currentTarget.dataset.sort;
+
+          sortBtns.forEach((b)=>{
+            b.classList.remove("tag-btnClicked"); //You don't acutally needs return here
+          })
+
+          event.currentTarget.classList.add("tag-btnClicked");
+
+          applyFilterAndSort();
+        });
+      });
+
+      allBtn.click();
+      newestBtn.click();
+
+      // SORTING FUNCTION AND LET ME FUCKING SLEEP AHHHH
+      function applyFilterAndSort() {
+        let result = fullEntries;
+
+        //TAG FILTER
+        if (activeTag !== "all") {
+          result = result.filter((entry) => {
+            return entry.tags.includes(activeTag); //ALWAYS HAVE RETURN WHEN FUNCTION HAS {} OR ELSE IT RETURNS {} WHICH IS NOTHING!
+          });
+        }
+        /*
+        if (activeTag === "all") {
+            result = fullEntries;
+            return;
+         }
+         */ // DON'T FUCKING DO THIS BTW IT STOPS AT RETURN AND WON'T GO BELOW BUT CASE ABOVE IT RETURNS TO FILTER AND MOVE ON WITH LIFE
+         // Use return only when you truly want to stop everything below it.
+
+        //SORTING FILTER
+        result = result.slice();
+
+        if (activeSort === "newest") {
+          result.sort((a, b) => b.id - a.id);
+        } else if (activeSort === "oldest") {
+          result.sort((a, b) => a.id - b.id);
+        }
+
+        displayNikkis(result);
+      }
     } catch (err) {
       displayError(err.message);
     } finally {
@@ -30,24 +109,26 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // FETCH TEMPLATE FROM MD AND FUCKING CONVERT RAHHH
-  async function loadEntryFromMarkdown(entry) { //entry came from og json entries
+  async function loadEntryFromMarkdown(entry) {
+    //entry came from og json entries
     try {
       //fetch and convert
       const res = await fetch(`../../../content/nikki/${entry.slug}.md`);
-      if (!res.ok) throw new Error('Missing md!');
+      if (!res.ok) throw new Error("Missing md!");
 
       const raw = await res.text();
-      
+
       //parsing basically turn into arrays of objects
       const parts = raw.split("---");
       const frontmatter = parts[1];
-      const lines = frontmatter.trim().split("\n");
+      const lines = frontmatter.trim().split("\n"); // from "a:b\nc:d" to ["a"b","c:d"]
 
       //new object creation!!
       const data = {};
       lines.forEach((line) => {
-        //Imagine just [0] first array is coming like each you know? ex "title : stuff" from ["x : y", "a : b"] now we're splitting!
-        const [key, value] = line.split(":");
+        //Imagine just [0] first array is coming like each you know? ex "x : y" from ["x : y", "a : b"] now we're splitting!
+        const [key, ...rest] = line.split(":"); // Prevent extra ":"
+        const value = rest.join(":"); //Join behind main ":"
         data[key.trim()] = value.trim(); //Eh it just feeds into {} and automatically becomes {key : value}
       });
       // object merging! ...entry --> {whatever inside entry from .json} + {new from previous foreach!}
@@ -56,15 +137,15 @@ document.addEventListener("DOMContentLoaded", () => {
         title: data.title,
         date: data.date,
         preview: data.preview,
+        tags: JSON.parse(data.tags),
       };
-
-    } catch(err) {
-        console.warn(`Missing md for ${entry.slug}`);
-        return{
-            ...entry
-        };
+    } catch (err) {
+      console.warn(`Missing md for ${entry.slug}`);
+      return {
+        ...entry,
+      };
     }
-  };
+  }
 
   //DISPLAY ERROR
   function displayError(message) {
@@ -75,13 +156,19 @@ document.addEventListener("DOMContentLoaded", () => {
   function displayNikkis(nikki) {
     //nikki came from const fullEntries at the first async function
     cardlist.innerHTML = "";
+
+    nikki.forEach((entry) => {
+      cardlist.appendChild(createCard(entry));
+    });
+    /*
     nikki
-      .slice()
+      .slice() // make a copy so og doesn't mess up. Still works without it for some reason tho, so I think it's safe guard?
       .sort((a, b) => b.id - a.id) //Eh its reversing sorting, new at top old at bottom. tbh i don't really know how this works lol but at least its a template
       .forEach((entry) => {
         // entry is a single object from nikki array this will loop until all finished
         cardlist.appendChild(createCard(entry));
       });
+      */ // Filter logic now handle these stuff, also buttons sort logic used to be here, IT WAS BAD because you know its unorganized and idk execute stuff twice?
   }
 
   // DOM FACTORY
@@ -103,6 +190,16 @@ document.addEventListener("DOMContentLoaded", () => {
         <p style="text-indent: 2em;">${entry.preview}</p>
     `;
 
+    let cardTagList = document.createElement("ul");
+    cardTagList.classList.add("NC-taglist");
+    entry.tags.forEach((tag) => { //I tried building .innerHTML <li> at first lol. Don't fucking do it, it'll just gonna replace the tag value until array loop is over
+      const li = document.createElement("li");
+      li.classList.add("NC-tag");
+      li.textContent = tag.charAt(0).toUpperCase() + tag.slice(1);
+      cardTagList.appendChild(li);
+    });
+    cardContent.appendChild(cardTagList);
+
     card.appendChild(cardTitle);
     card.appendChild(cardContent);
     return card;
@@ -110,15 +207,20 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* HTML SAMPLE
-<div class="nikki-list">
-                <a class="nikki-card" href="../../404.html">
-                    <div class="NC-title">
-                        <h2>sample</h2>
-                        <p class="NC-date">sample</p>
-                    </div>
-                    <div class="NC-content">
-                        <p style="text-indent: 2em;">sample</p>
-                    </div>
-                </a>
+<a class="nikki-card" href="../../404.html">
+            <div class="NC-title">
+              <h2>Kaguya molested a bamboo today!</h2>
+              <p class="NC-date">2/28/26</p>
             </div>
+            <div class="NC-content">
+              <p style="text-indent: 2em">
+                ta ta ta take take take omg kaguya molested a fucking bamboo!
+                wow wow wow wow wow WOW!
+              </p>
+              <ul class="NC-taglist">
+                <li class="NC-tag">Bullshit</li>
+                <li class="NC-tag">Test</li>
+              </ul>
+            </div>
+          </a>
 */
