@@ -1,38 +1,94 @@
 const params = new URLSearchParams(window.location.search);
-const slug = params.get('slug');
+const slug = params.get("slug");
 
-const nikkientry = document.getElementById('nikkientry');
-const errorDOM = document.querySelector('.errorDisplay')
+const nikkientry = document.getElementById("nikkientry");
+const errorDOM = document.querySelector(".errorDisplay"); //Always have . on querySelector
 
-loadNikki();
+const minJour = 1; // These are for buttons
+let maxJour;
+init();
 
-async function loadNikki(){
-    try{
-        const res = await fetch(`../../../content/nikki/${slug}.md`);
-        if (!res.ok) throw new Error('Nikki not found LOL');
-        const raw = await res.text();
-        const parts = raw.split('---'); //Becomes array like ---> ["", "format", "real md"]
-        const nikki = parts[2];
-        
-        nikkientry.innerHTML = marked.parse(nikki);
-    }
-    catch(err){
-        displayError(err.message);
-    }
+//NAV BTN
+let jourNum = parseInt(slug.replace("jour", ""));
+
+const prevBtn = document.getElementById("previous");
+const nextBtn = document.getElementById("next");
+
+prevBtn.addEventListener("click", () => changePage(-1));
+nextBtn.addEventListener("click", () => changePage(1));
+
+//FUNCTIONS
+async function init() { //Make async functions load in order
+  await loadNikki();
+  maxJour = await getMaxJour();
+  updateNavBtn();
 }
 
-function displayError(message){
-     
-     nikkientry.textContent = '';
+async function loadNikki() {
+  try {
+    const res = await fetch(`../../../content/nikki/${slug}.md`);
+    if (!res.ok) throw new Error("Nikki not found LOL");
+    const raw = await res.text();
+    const parts = raw.split("---"); //Becomes array like ---> ["", "format", "real md"]
+    const nikki = parts[2];
 
-     const errorText= document.createElement('h1');
-     const errorImg = document.createElement('img');
+    nikkientry.innerHTML = marked.parse(nikki);
+  } catch (err) {
+    displayError(err.message);
+  }
+}
 
-     errorImg.src = '../../assets/img/ui/emuach.jpg'
-     errorText.textContent = message;
+async function getMaxJour() {
+  try {
+    const res = await fetch("../../js/nikki.json");
+    if (!res.ok) throw new Error("JSON not found LOL");
+    const data = await res.json();
+    const entries = data.entries;
 
+    const jourEntries = entries.filter(
+      (e) => e.slug && e.slug.startsWith("jour"),
+    );
 
-     errorDOM.appendChild(errorImg);
-     errorDOM.appendChild(errorText);
+    return Math.max(
+      ...jourEntries.map((e) => parseInt(e.slug.replace("jour", ""))),
+    );
+  } catch (err) {
+    console.log(err.message);
+  }
+}
 
+function displayError(message) {
+  nikkientry.textContent = "";
+
+  const errorText = document.createElement("h1");
+  const errorImg = document.createElement("img");
+
+  errorImg.src = "../../assets/img/ui/emuach.jpg";
+  errorText.textContent = message;
+
+  errorDOM.appendChild(errorImg);
+  errorDOM.appendChild(errorText);
+}
+
+function updateNavBtn() {
+  jourNum = parseInt(slug.replace("jour", ""));
+  const prevBtn = document.getElementById("previous");
+  const nextBtn = document.getElementById("next");
+
+  if (jourNum === minJour) {
+    console.log("you are on the first page saar");
+    prevBtn.classList.toggle("nav-btnDis");
+    prevBtn.disabled = true; 
+  }
+
+  if (jourNum === maxJour) {
+    console.log("you are on the last page saar");
+    nextBtn.classList.toggle("nav-btnDis");
+    nextBtn.disabled = true; 
+  }
+}
+
+function changePage(page) {
+  jourNum += page;
+  window.location.href = `?slug=jour${jourNum}`;
 }

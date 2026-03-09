@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const allBtn = document.getElementById("allBtn");
   const newestBtn = document.getElementById("newestBtn");
 
-  // sortBtns.classList.add("tag-btn"); THIS DOES NOT WORK! .querySelectorAll RETURNS NODE LIST NOT OBJECT
+  // sortBtns.classList.add("tag-btn"); THIS DOES NOT WORK! .querySelectorAll RETURNS NODE LIST NOT SINGLE BUTTON Like you know you have many buttons using the same class 　　
   sortBtns.forEach((sBtn) => {
     sBtn.classList.add("tag-btn");
   });
@@ -38,12 +38,11 @@ document.addEventListener("DOMContentLoaded", () => {
       let activeSort = "newest"; //These are for centralized data, before this it was trapped in each private function(forEach) and were doing things on themself
       // I mean yeah everything and logic was inside each buttons not the new function below  
 
-      tagBtns.forEach((btn) => {
+      tagBtns.forEach((btn) => { //tagBtns isn't DOM because its from querySelectorAll so it's nodelist, basically array. So you should do this.
         btn.addEventListener("click", (event) => {
           //btn is private btw.                                                                           //Ex. data-lol = dataset.lol
           activeTag = event.currentTarget.dataset.tag; // This thing came from data-tag="all" in html file. Its data-tag which means dataset.tag
                                                                                                                 
-
           //Unclick other stuff when clicking again
           tagBtns.forEach((b) => {
             return b.classList.remove("tag-btnClicked");
@@ -121,13 +120,13 @@ document.addEventListener("DOMContentLoaded", () => {
       //parsing basically turn into arrays of objects
       const parts = raw.split("---");
       const frontmatter = parts[1];
-      const lines = frontmatter.trim().split("\n"); // from "a:b\nc:d" to ["a"b","c:d"]
+      const lines = frontmatter.trim().split("\n"); // from "a:b\nc:d" to ["a:b","c:d"]
 
       //new object creation!!
       const data = {};
       lines.forEach((line) => {
         //Imagine just [0] first array is coming like each you know? ex "x : y" from ["x : y", "a : b"] now we're splitting!
-        const [key, ...rest] = line.split(":"); // Prevent extra ":"
+        const [key, ...rest] = line.split(":"); // Prevent extra ":" x is the key and y is rest
         const value = rest.join(":"); //Join behind main ":"
         data[key.trim()] = value.trim(); //Eh it just feeds into {} and automatically becomes {key : value}
       });
@@ -137,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
         title: data.title,
         date: data.date,
         preview: data.preview,
-        tags: JSON.parse(data.tags),
+        tags: JSON.parse(data.tags), //Do this since shit returned '[key : value]' before not [key : value]
       };
     } catch (err) {
       console.warn(`Missing md for ${entry.slug}`);

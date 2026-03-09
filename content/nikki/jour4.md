@@ -4,7 +4,7 @@ date: 2026-03-03
 tags: ["dev","learning"]
 preview: Holyyy shittt It's been a fucking hard day, I though I'd be easier than this but nope!! Made many mistakes!
 ---
-## Tagging/sorting system is here!
+## Tagging/sorting system is here! - 3/3/26
 
 Holyyy shittt It's been a fucking hard day, I though I'd be easier than this but nope!! Made many mistakes! But It's a good thing right? Anyways I spent half of the day redesigning the page and looking for pictures n stuff and after that dive down into the headache and confusing shits.
 
