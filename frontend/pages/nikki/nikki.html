@@ -16,24 +16,47 @@
           <div class="sortnav">
             <h3>Order</h3>
             <div class="tagBtn-list">
-              <button class ="sort-btn" data-sort="newest" type="button" id="newestBtn">Newest</button>
-              <button class ="sort-btn" data-sort="oldest" type="button">Oldest</button>
+              <button
+                class="sort-btn"
+                data-sort="newest"
+                type="button"
+                id="newestBtn"
+              >
+                Newest
+              </button>
+              <button class="sort-btn" data-sort="oldest" type="button">
+                Oldest
+              </button>
             </div>
             <h3>Tags</h3>
             <div class="tagBtn-list">
-              <button class ="tag-btn" data-tag="all" type="button" id="allBtn">All</button>
-              <button class ="tag-btn" data-tag="dev" type="button">Dev</button>
-              <button class ="tag-btn" data-tag="life" type="button">Life</button>
-              <button class ="tag-btn" data-tag="bullshit" type="button">Bullshit</button>
-              <button class ="tag-btn" data-tag="test" type="button">Test</button>
-              <button class ="tag-btn" data-tag="drawing" type="button">Drawing</button>
-              <button class ="tag-btn" data-tag="learning" type="button">Learning</button>
+              <button class="tag-btn" data-tag="all" type="button" id="allBtn">
+                All
+              </button>
+              <button class="tag-btn" data-tag="dev" type="button">Dev</button>
+              <button class="tag-btn" data-tag="life" type="button">
+                Life
+              </button>
+              <button class="tag-btn" data-tag="bullshit" type="button">
+                Bullshit
+              </button>
+              <button class="tag-btn" data-tag="test" type="button">
+                Test
+              </button>
+              <button class="tag-btn" data-tag="drawing" type="button">
+                Drawing
+              </button>
+              <button class="tag-btn" data-tag="learning" type="button">
+                Learning
+              </button>
             </div>
           </div>
         </div>
         <div class="underfilterpanel">
-          <img src = "https://cdn.discordapp.com/attachments/568078385050550282/1478289700639998003/Gynyw_kaUAA40ex.png?ex=69a7dc11&is=69a68a91&hm=510b35143936ee515f16184796ffab03d1a0f93ae92f0eea49d74067bf66bc82&">
-          <p>What ever bullshit here just to prevent things from going blank.</p>
+          <img src="../../assets/img/ui/bs.png" />
+          <p>
+            What ever bullshit here just to prevent things from going blank.
+          </p>
         </div>
       </section>
 
@@ -44,6 +67,34 @@
           <p id="loader">Loading...</p>
         </div>
         <h1><a href="../../home.html" id="back">GO BACK</a></h1>
+      </section>
+
+      <!-- RIGHT PANEL -->
+      <section class="rightpanel">
+        <div class="pagipanel">
+          <h1 id="title">Display</h1>
+          <div class="showentry">
+            <span>SHOW</span>
+            <select id="table-size">
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="all">All</option>
+            </select>
+            <span>ENTRIES</span>
+          </div>
+
+          <nav class="pagination">
+            <button class="pag-btn" value="prev">Previous</button>
+            <div id="pageslol">
+            </div>
+            <button class="pag-btn" value="next">Next</button>
+          </nav>
+        </div>
+
+        <div class="calenpanel">
+          <h1 id="title">Calendar</h1>
+        </div>
       </section>
     </main>
     <!-- CARD SAMPLE

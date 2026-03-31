@@ -1,13 +1,18 @@
 // MAIN LIST LOADING SYSTEM
 document.addEventListener("DOMContentLoaded", () => {
+  // Card vars
   const cardlist = document.querySelector(".nikki-list");
   const loader = document.getElementById("loader");
+  // Filter btn vars
   const tagBtns = document.querySelectorAll(".tag-btn"); //Use SelectorAll alright? for all class with corresponding name
   const sortBtns = document.querySelectorAll(".sort-btn");
   const allBtn = document.getElementById("allBtn");
   const newestBtn = document.getElementById("newestBtn");
+  // Display btn vars
+  const select = document.getElementById("table-size");
+  const pageBtns = document.querySelectorAll(".pag-btn");
 
-  // sortBtns.classList.add("tag-btn"); THIS DOES NOT WORK! .querySelectorAll RETURNS NODE LIST NOT SINGLE BUTTON Like you know you have many buttons using the same class 　　
+  // sortBtns.classList.add("tag-btn"); THIS DOES NOT WORK! .querySelectorAll RETURNS NODE LIST NOT SINGLE BUTTON Like you know you have many buttons using the same class
   sortBtns.forEach((sBtn) => {
     sBtn.classList.add("tag-btn");
   });
@@ -36,35 +41,62 @@ document.addEventListener("DOMContentLoaded", () => {
       // FILTER AND LOAD FEATURE!!!
       let activeTag = "all";
       let activeSort = "newest"; //These are for centralized data, before this it was trapped in each private function(forEach) and were doing things on themself
-      // I mean yeah everything and logic was inside each buttons not the new function below  
+      // I mean yeah everything and logic was inside each buttons not the new function below
 
-      tagBtns.forEach((btn) => { //tagBtns isn't DOM because its from querySelectorAll so it's nodelist, basically array. So you should do this.
+      tagBtns.forEach((btn) => {
+        //tagBtns isn't DOM because its from querySelectorAll so it's nodelist, basically array. So you should do this.
         btn.addEventListener("click", (event) => {
           //btn is private btw.                                                                           //Ex. data-lol = dataset.lol
           activeTag = event.currentTarget.dataset.tag; // This thing came from data-tag="all" in html file. Its data-tag which means dataset.tag
-                                                                                                                
+
           //Unclick other stuff when clicking again
           tagBtns.forEach((b) => {
             return b.classList.remove("tag-btnClicked");
           });
 
           event.currentTarget.classList.add("tag-btnClicked"); //currentTarget is limited to event stuff only!
+          currentPage = 1; // Re-click page button
 
-          applyFilterAndSort(); // Wonder why no var being passes down? because applyfilter function is also inside loadnikkis! 
-        });                                                                              // JS lets inner functions access variables from their parent function.
+          applyFilterAndSort(); // Wonder why no var being passes down? because applyfilter function is also inside loadnikkis!
+        }); // JS lets inner functions access variables from their parent function.
       });
 
       sortBtns.forEach((btn) => {
         btn.addEventListener("click", (event) => {
           activeSort = event.currentTarget.dataset.sort;
 
-          sortBtns.forEach((b)=>{
+          sortBtns.forEach((b) => {
             b.classList.remove("tag-btnClicked"); //You don't acutally needs return here
-          })
+          });
 
           event.currentTarget.classList.add("tag-btnClicked");
 
           applyFilterAndSort();
+        });
+      });
+
+      // DISPLAY FILTER
+      let currentPage = 1;
+      let pageSize = 5;
+      let totalPages = 1;
+      // Show entires
+      select.addEventListener("change", () => {
+        const val = select.value;
+        pageSize = val === "all" ? "all" : parseInt(val);
+        currentPage = 1; // Re-click page button
+
+        applyFilterAndSort();
+      });
+      // Page shuffle
+      pageBtns.forEach((btn) => {
+        btn.addEventListener("click", ({ currentTarget }) => {
+          if (currentTarget.value === "prev" && currentPage > 1) {
+            currentPage--;
+            applyFilterAndSort();
+          } else if (currentTarget.value === "next" && currentPage < totalPages) {
+            currentPage++;
+            applyFilterAndSort();
+          }
         });
       });
 
@@ -87,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
          }
          */ // DON'T FUCKING DO THIS BTW IT STOPS AT RETURN AND WON'T GO BELOW BUT CASE ABOVE IT RETURNS TO FILTER AND MOVE ON WITH LIFE
-         // Use return only when you truly want to stop everything below it.
+        // Use return only when you truly want to stop everything below it.
 
         //SORTING FILTER
         result = result.slice();
@@ -98,7 +130,61 @@ document.addEventListener("DOMContentLoaded", () => {
           result.sort((a, b) => a.id - b.id);
         }
 
-        displayNikkis(result);
+        //PAGINATION!!!!
+        if (pageSize === "all") {
+          displayNikkis(result);
+          console.log(`Showing ${pageSize} entries`);
+        } else {
+          //FYI result.length to know total entires
+          const start = (currentPage - 1) * pageSize;
+          const end = start + pageSize;
+
+          const paginated = result.slice(start, end);
+          console.log(`Showing ${pageSize} entries`);
+
+          displayNikkis(paginated);
+        }
+
+        // PAGINATION BUTTONS
+        totalPages = getTotalPages(result.length);
+
+        updatePaginationButtons(totalPages);
+      }
+
+      // FOR PAGINATION BUTTONS
+      function getTotalPages(resultLength) {
+        if (pageSize === "all") return 1;
+        return Math.ceil(resultLength / pageSize);
+      }
+
+      function updatePaginationButtons(totalPages) {
+        const pageBtns = document.getElementById("pageslol");
+        pageBtns.innerHTML = ""; //Do this always, because it'll load 2 times
+
+        console.log(`Total page: ${totalPages}`);
+
+        // <button class="pag-btn" value="1">1</button>
+        for (let i = 1; i <= totalPages; i++) {
+          const btn = document.createElement("button");
+          btn.value = i;
+          btn.textContent = i;
+          btn.classList.add("pag-btn");
+
+          btn.addEventListener("click", () => {
+            // We're implanting this function into every single generated button while loopin. .forEach doesn't work since btn isn't a list
+            currentPage = i;
+
+            applyFilterAndSort();
+          });
+
+          pageBtns.appendChild(btn);
+
+          if (i === currentPage) {
+            // Make btn clicked
+            btn.classList.add("pag-btnClicked");
+            console.log(`Current page: ${i}`);
+          }
+        }
       }
     } catch (err) {
       displayError(err.message);
@@ -191,7 +277,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let cardTagList = document.createElement("ul");
     cardTagList.classList.add("NC-taglist");
-    entry.tags.forEach((tag) => { //I tried building .innerHTML <li> at first lol. Don't fucking do it, it'll just gonna replace the tag value until array loop is over
+    entry.tags.forEach((tag) => {
+      //I tried building .innerHTML <li> at first lol. Don't fucking do it, it'll just gonna replace the tag value until array loop is over
       const li = document.createElement("li");
       li.classList.add("NC-tag");
       li.textContent = tag.charAt(0).toUpperCase() + tag.slice(1);

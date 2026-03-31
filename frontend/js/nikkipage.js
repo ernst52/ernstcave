@@ -9,7 +9,7 @@ let maxJour;
 init();
 
 //NAV BTN
-let jourNum = parseInt(slug.replace("jour", ""));
+let jourNum = parseInt(slug.replace("jour", "")); //You could technically do slug[4] but it's soo baddd lol beause you could get jour-1 and it ended up reading the "-"
 
 const prevBtn = document.getElementById("previous");
 const nextBtn = document.getElementById("next");
