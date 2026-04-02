@@ -73,9 +73,11 @@
       <section class="rightpanel">
         <div class="pagipanel">
           <h1 id="title">Display</h1>
+          <!-- SHOW ENTRY -->
           <div class="showentry">
             <span>SHOW</span>
             <select id="table-size">
+              <option value="1">1</option>
               <option value="5">5</option>
               <option value="10">10</option>
               <option value="20">20</option>
@@ -83,13 +85,18 @@
             </select>
             <span>ENTRIES</span>
           </div>
-
+          <!-- PAGINATION -->
           <nav class="pagination">
             <button class="pag-btn" value="prev">Previous</button>
             <div id="pageslol">
             </div>
             <button class="pag-btn" value="next">Next</button>
           </nav>
+          <!-- SEARCH -->
+           <div class="search">
+            <h3>Search</h3>
+            <input id="searchInput">
+           </div>
         </div>
 
         <div class="calenpanel">

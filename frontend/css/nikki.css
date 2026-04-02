@@ -260,6 +260,21 @@ img{
     color: #fff;
 }
 
+.page-input {
+    background: none;
+    border: 2px solid #6491e4;
+    border-radius: .5rem;
+    padding: .375rem;
+    outline: none;
+    font-family: inherit;
+    font-size: .7rem;
+    color: #6491e4;
+    width: 3rem;
+    text-align: center;
+    transition: 0.2s ease;
+    height: 1.8rem;
+}
+
 .calenpanel{
     padding: 20px 20px;
     background-color: #1f1f27;

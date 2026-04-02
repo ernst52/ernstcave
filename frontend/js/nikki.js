@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Display btn vars
   const select = document.getElementById("table-size");
   const pageBtns = document.querySelectorAll(".pag-btn");
+  const searchInput = document.getElementById("searchInput");
 
   // sortBtns.classList.add("tag-btn"); THIS DOES NOT WORK! .querySelectorAll RETURNS NODE LIST NOT SINGLE BUTTON Like you know you have many buttons using the same class
   sortBtns.forEach((sBtn) => {
@@ -79,6 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
       let currentPage = 1;
       let pageSize = 5;
       let totalPages = 1;
+      let activeSearch = "";
       // Show entires
       select.addEventListener("change", () => {
         const val = select.value;
@@ -99,11 +101,17 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       });
+      // Entries search
+      searchInput.addEventListener("input", () =>{
+        const val = searchInput.value; //Every time the event fires, a new val is created inside that callback. It doesn’t “remember” the old one, so const works
+        activeSearch = val.toLowerCase().trim(); // String(val) is unnecessary The value from an input is already a string
+        applyFilterAndSort();
+      })
 
       allBtn.click();
       newestBtn.click();
 
-      // SORTING FUNCTION AND LET ME FUCKING SLEEP AHHHH
+      // MAIN SORTING FUNCTION AND LET ME FUCKING SLEEP AHHHH
       function applyFilterAndSort() {
         let result = fullEntries;
 
@@ -128,6 +136,14 @@ document.addEventListener("DOMContentLoaded", () => {
           result.sort((a, b) => b.id - a.id);
         } else if (activeSort === "oldest") {
           result.sort((a, b) => a.id - b.id);
+        }
+
+        // SEARCH FILTER
+        if (activeSearch !== "") {
+          result = result.filter((entry) => {
+            const title = entry.title.toLowerCase();
+            return title.includes(activeSearch);
+          });
         }
 
         //PAGINATION!!!!
@@ -163,15 +179,85 @@ document.addEventListener("DOMContentLoaded", () => {
 
         console.log(`Total page: ${totalPages}`);
 
-        // <button class="pag-btn" value="1">1</button>
-        for (let i = 1; i <= totalPages; i++) {
+        // TRUNCATE PAGINATION
+        const pages = [];
+        const range = 1
+
+        for (let i = 1; i <= totalPages; i++){
+          if (i === 1 || i === totalPages || (i >= currentPage - range && i <= currentPage + range)) {
+            pages.push(i);
+          } 
+          else if (pages[pages.length - 1] !== "..."){
+            pages.push("...");
+          }
+        }
+       
+        console.log(pages);
+
+        // CREATE PAGE BUTTONS
+        pages.forEach((val) => {
+          pageBtns.appendChild(createPageBtns(val))
+        })
+
+        function createPageBtns(val){
+          let btn;
+
+          // if (val === "...") return; don't add this here, it'll return undefined to appendChild which broke the system
+          if (val === "...") {
+            btn = document.createElement("button");
+            btn.textContent = val;
+            btn.classList.add("pag-btn");
+
+            btn.addEventListener("click", () => {
+              const pageInput = document.createElement("input");
+              pageInput.type = "number";
+              pageInput.classList.add("page-input");
+
+              pageInput.addEventListener("keydown", (event) =>{
+                if (event.key === "Enter") {
+                  const val = Number(pageInput.value);
+                  if (val <= totalPages && val >= 1) currentPage = val;
+                  applyFilterAndSort();
+                }
+              })
+
+              pageInput.addEventListener("blur", () =>{ // For when click outside and turns back to normal "blur"
+                pageInput.replaceWith(btn);
+              })
+
+              btn.replaceWith(pageInput);
+              pageInput.focus() // So you don't have to click again.
+            });
+          
+          } 
+          else {
+            btn = document.createElement("button");
+            btn.value = val;
+            btn.textContent = val;
+            btn.classList.add("pag-btn");
+
+            btn.addEventListener("click", () => {
+              currentPage = val; // We're implanting this function into every single generated button while loopin. .forEach doesn't work since btn isn't a list
+
+              applyFilterAndSort();
+            });
+
+            if (val === currentPage) {
+              // Make btn clicked
+              btn.classList.add("pag-btnClicked");
+            }
+          }
+          return btn; // VERY IMPORTANT!!!
+        };
+
+        // OLD SAMPLE: <button class="pag-btn" value="1">1</button>
+        /*for (let i = 1; i <= totalPages; i++) {
           const btn = document.createElement("button");
           btn.value = i;
           btn.textContent = i;
           btn.classList.add("pag-btn");
 
           btn.addEventListener("click", () => {
-            // We're implanting this function into every single generated button while loopin. .forEach doesn't work since btn isn't a list
             currentPage = i;
 
             applyFilterAndSort();
@@ -180,11 +266,10 @@ document.addEventListener("DOMContentLoaded", () => {
           pageBtns.appendChild(btn);
 
           if (i === currentPage) {
-            // Make btn clicked
             btn.classList.add("pag-btnClicked");
             console.log(`Current page: ${i}`);
           }
-        }
+        } */
       }
     } catch (err) {
       displayError(err.message);
