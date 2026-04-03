@@ -7,6 +7,7 @@ const errorDOM = document.querySelector(".errorDisplay"); //Always have . on que
 const minJour = 1; // These are for buttons
 let maxJour;
 init();
+console.log(slug);
 
 //NAV BTN
 let jourNum = parseInt(slug.replace("jour", "")); //You could technically do slug[4] but it's soo baddd lol beause you could get jour-1 and it ended up reading the "-"
@@ -19,12 +20,12 @@ nextBtn.addEventListener("click", () => changePage(1));
 
 //FUNCTIONS
 async function init() { //Make async functions load in order
-  await loadNikki();
+  await loadNikki(slug); // Pass these guys down when first load so it knews the context
   maxJour = await getMaxJour();
-  updateNavBtn();
+  updateNavBtn(jourNum); // Pass these guys down when first load so it knews the context
 }
 
-async function loadNikki() {
+async function loadNikki(slug) {
   try {
     const res = await fetch(`../../../content/nikki/${slug}.md`);
     if (!res.ok) throw new Error("Nikki not found LOL");
@@ -70,10 +71,14 @@ function displayError(message) {
   errorDOM.appendChild(errorText);
 }
 
-function updateNavBtn() {
-  jourNum = parseInt(slug.replace("jour", ""));
+function updateNavBtn(jourNum) {
   const prevBtn = document.getElementById("previous");
   const nextBtn = document.getElementById("next");
+  // Reset with first loaded
+  prevBtn.disabled = false;
+  nextBtn.disabled = false; 
+  prevBtn.classList.remove("nav-btnDis");
+  nextBtn.classList.remove("nav-btnDis");
 
   if (jourNum === minJour) {
     console.log("you are on the first page saar");
@@ -88,7 +93,8 @@ function updateNavBtn() {
   }
 }
 
-function changePage(page) {
+async function changePage(page) {
   jourNum += page;
-  window.location.href = `?slug=jour${jourNum}`;
+  await loadNikki(`jour${jourNum}`); // It passes back the parameter
+  updateNavBtn(jourNum);
 }

@@ -177,13 +177,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const pageBtns = document.getElementById("pageslol");
         pageBtns.innerHTML = ""; //Do this always, because it'll load 2 times
 
-        console.log(`Total page: ${totalPages}`);
+        console.log(`Total pages: ${totalPages}`);
 
         // TRUNCATE PAGINATION
         const pages = [];
         const range = 1
 
-        for (let i = 1; i <= totalPages; i++){
+        for (let i = 1; i <= totalPages; i++){ // Ay future me, this may looks confusing as hell but to make it easy only imagine each invidual number being passed down okay?
+          // for exmaple: imagine currently the for loop are running 2nd time, so its number 2! the loop will be forever until it hits totapages number
+          // It'll choose the only 1 condition that it met from various options below
           if (i === 1 || i === totalPages || (i >= currentPage - range && i <= currentPage + range)) {
             pages.push(i);
           } 
@@ -196,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // CREATE PAGE BUTTONS
         pages.forEach((val) => {
-          pageBtns.appendChild(createPageBtns(val))
+          pageBtns.appendChild(createPageBtns(val))//Indivuals will be passing down to the processing factory! Not a whole array but each one from array! until all of themdone!
         })
 
         function createPageBtns(val){
@@ -207,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
             btn = document.createElement("button");
             btn.textContent = val;
             btn.classList.add("pag-btn");
-
+            // Turns "..." into input
             btn.addEventListener("click", () => {
               const pageInput = document.createElement("input");
               pageInput.type = "number";
@@ -230,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
           
           } 
-          else {
+          else { // Normal buttons
             btn = document.createElement("button");
             btn.value = val;
             btn.textContent = val;
