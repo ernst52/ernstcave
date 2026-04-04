@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // FETCHING
       loader.style.display = "block";
 
-      const res = await fetch("../../js/nikki.json");
+      const res = await fetch("../../../content/nikki.json");
       if (!res.ok) throw new Error("Nikkis not found LOL");
       const data = await res.json();
       const entries = data.entries; // Note: data.entires(this thing is from json file not to be confused with new const entries)

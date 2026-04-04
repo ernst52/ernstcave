@@ -41,7 +41,7 @@ async function loadNikki(slug) {
 
 async function getMaxJour() {
   try {
-    const res = await fetch("../../js/nikki.json");
+    const res = await fetch("../../../content/nikki.json");
     if (!res.ok) throw new Error("JSON not found LOL");
     const data = await res.json();
     const entries = data.entries;
