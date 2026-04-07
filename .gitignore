@@ -21,3 +21,6 @@ logs/
 
 # Coverage / testing
 coverage/
+
+# PostgreSQL
+*.sql
