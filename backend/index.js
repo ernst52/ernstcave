@@ -1,5 +1,8 @@
 import express from 'express'; // These niggas are important! For easy routing!
 import dotenv from 'dotenv'; // For .env
+import helmet from 'helmet';
+import morgan from 'morgan';
+
 import pool from './src/config/db.js'; // Pool, so every request won't opens a brand new connection
 // With this app starts → pool opens 10 connections and keeps them ready
 import nikkiRouter from './src/routes/nikkiRoute.js' // It literally said it, from route so you don't have to spam app.get, app.post here
@@ -12,14 +15,16 @@ app.get('/', (req, res) =>{
 })
 */
 
-// Configs
+// CONFIGS
 dotenv.config(); // Loads env file into process.env
 const app = express(); // Using express
-
-//Main
+app.use(helmet()); // It just quietly sets secure HTTP headers on every response.
+app.use(morgan('dev')); // For logging every request with method, path, status code and response time.
 app.use(express.json()); // For turning fetched json into readable chunks used to be const bodyParser = require('body-parser'); but that's ancient
 
+// MAIN
 app.use('/api/nikki', nikkiRouter); // Calling in route
+// app.use('/api/nikki:slug', nikkiRouter); Don't need this, Express is smart enough to match the full path. Route handles all the stuff
 
 //DB connection test
 pool.query('SELECT NOW()', (err, res) => { // SELECT NOW() just returns the current timestamp from Postgres it's the simplest possible query to verify the connection is alive. 
