@@ -1,4 +1,4 @@
-// Model → Service → Controller → Route
+// Route → Controller → Service → Model
 /*
 Controller — only cares about HTTP stuff. Read request, send response, that's it
 Service — business logic, the "rules" of your app

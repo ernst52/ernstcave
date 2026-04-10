@@ -29,7 +29,7 @@ export async function getNikkis(req, res) {
 */
 
 // Real
-export async function getNikkis(req, res) {
+export async function getNikkis(req, res, next) {
     try {
         const nikkis = await fetchAllNikkis(); // From service
 
@@ -39,12 +39,11 @@ export async function getNikkis(req, res) {
             data: nikkis
         });
     } catch (err) {
-        console.error(err);
-        res.status(500).send('NIKKIS NOT FOUND LOL');
+        next(err);
     }
 }
 
-export async function getOneNikki (req, res) {
+export async function getOneNikki (req, res, next) {
     try {
         const { slug } = req.params; // Resquestsfrom this /api/nikki/jour1
         const nikki = await fetchNikkiBySlug(slug); // slug will literally passes down to [slug] in query
@@ -55,13 +54,12 @@ export async function getOneNikki (req, res) {
             data: nikki
         });
     } catch (err) {
-        console.error(err);
-        res.status(500).send('NIKKI NOT FOUND LOL');
+        next(err);
     }
 }
 
 // POST
-export async function conCreateNikki (req, res) {
+export async function conCreateNikki (req, res, next) {
     try {
         const { slug, title, create_date, preview, tags, nikki_content } = req.body;
         const createNikki = await serviceCreateNikki(slug, title, create_date, preview, tags, nikki_content);
@@ -74,15 +72,14 @@ export async function conCreateNikki (req, res) {
         });
     } catch (err) {
         if (err.message === "Slug already exist!") {
-            return res.status(400).json({ error: err.message });
+            err.status = 400;
         }
-
-        res.status(500).json({ error: "sum ting wong" });
+        next(err);
     }
 }
 
 // PUT
-export async function conUpdateNikki (req, res) {
+export async function conUpdateNikki (req, res, next) {
     try {
         const { slug } = req.params;
         const { title, preview, tags, content } = req.body;
@@ -96,15 +93,14 @@ export async function conUpdateNikki (req, res) {
         });
     } catch (err) {
         if (err.message === "Entry does not exist!") {
-            return res.status(400).json({ error: err.message });
+            err.status = 400;
         }
-
-        res.status(500).json({ error: "sum ting wong" });
+        next(err);
     }
 }
 
 // DELETE
-export async function conDeleteNikki (req, res) {
+export async function conDeleteNikki (req, res, next) {
     try {
         const { slug } = req.params;
         const deleteNikki = await serviceDeleteNikki(slug);
@@ -117,10 +113,9 @@ export async function conDeleteNikki (req, res) {
         });
     } catch (err) {
         if (err.message === "Entry does not exist!") {
-            return res.status(400).json({ error: err.message });
+            err.status = 400;
         }
-
-        res.status(500).json({ error: "sum ting wong" });
+        next(err);
     }
 }
 
