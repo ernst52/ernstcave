@@ -3,6 +3,7 @@ import express from 'express';
 import { getNikkis, getOneNikki, conCreateNikki, conUpdateNikki, conDeleteNikki } from '../controllers/nikkiController.js'; // Import controllers. It's a named export that's why there's {}. If it's default export dont need.
 import { validate } from '../middleware/validate.js';
 import { createNikkiSchema, updateNikkiSchema } from '../utils/schema.js';
+import { authMiddleware } from '../middleware/authMiddleware.js';
 
 const router = express.Router(); // Using router
 

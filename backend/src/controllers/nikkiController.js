@@ -29,6 +29,7 @@ export async function getNikkis(req, res) {
 */
 
 // Real
+// GET
 export async function getNikkis(req, res, next) {
     try {
         const nikkis = await fetchAllNikkis(); // From service
