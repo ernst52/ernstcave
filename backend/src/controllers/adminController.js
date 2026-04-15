@@ -21,8 +21,7 @@ export async function conLoginAdmin (req, res, next) {
         const { username, password} = req.body;
         const loginAdmin = await serviceLoginAdmin(username, password);
 
-        console.log("Login successfully")
-
+        // We're storing JWT token in cookie so it'll be easy and can be used anywhere
         // res.cookie must come before res.json Once you call res.json() the response is sent and finished, anything after it is ignored. 
         res.cookie("jwt", loginAdmin, { // loginAdmin returned token so it can be used here
             httpOnly: true,
@@ -35,12 +34,29 @@ export async function conLoginAdmin (req, res, next) {
             success: true,
             message: 'Login successfully!',
             // token: loginAdmin don't do it lol it'll leak data since it'll store in localstorage unless you're testing
-        });
-        
+        });  
 
+        console.log("Login successfully")
+        
     } catch (err) {
         if (err.message === "Incorrect password!") err.status = 400;
         if (err.message === "Username does not exist!") err.status = 400;
         next(err);
     }
+}
+
+// Logout
+export async function conLogoutAdmin(req, res, next) {
+    try {
+       res.clearCookie('jwt') // Cookie name is jwt so.
+       
+       res.status(200).json({
+            success: true,
+            message: 'Logout successfully!',
+        });
+
+        console.log("Logout successfully")
+    } catch (err) {
+        next(err);
+    }   
 }

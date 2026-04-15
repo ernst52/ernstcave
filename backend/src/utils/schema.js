@@ -5,13 +5,13 @@ export const createNikkiSchema = Joi.object({
     title: Joi.string().required(),
     create_date: Joi.string().required(),
     preview: Joi.string().required(),
-    tags: Joi.string().required(),
+    tags: Joi.array().items(Joi.string()).required(),
     nikki_content: Joi.string().required()
 })
 
 export const updateNikkiSchema = Joi.object({
     title: Joi.string().required(),
     preview: Joi.string().required(),
-    tags: Joi.array().required(),
+    tags: Joi.array().items(Joi.string()).required(),
     nikki_content: Joi.string().required(),
 });

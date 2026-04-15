@@ -27,9 +27,12 @@ app.use(express.json()); // For turning fetched json into readable chunks used t
 app.use(cookieParser()); // Make cookies readable
 
 // MAIN
+
+// Nikki
 app.use('/api/nikki', nikkiRouter); // Calling in route
 // app.use('/api/nikki:slug', nikkiRouter); Don't need this, Express is smart enough to match the full path. Route handles all the stuff
 
+// Admin
 app.use('/api/admin', adminRouter);
 
 app.use(errorHandler);

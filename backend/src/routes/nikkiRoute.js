@@ -13,13 +13,13 @@ router.get('/:slug', getOneNikki); // :slug is a URL parameter that's where req.
 // When someone hits /api/nikki/jour1, Express captures jour1 as slug.
 
 // POST
-router.post('/', validate(createNikkiSchema), conCreateNikki);
+router.post('/', authMiddleware, validate(createNikkiSchema), conCreateNikki);
 
 // PUT
-router.put('/:slug', validate(updateNikkiSchema), conUpdateNikki);
+router.put('/:slug', authMiddleware, validate(updateNikkiSchema), conUpdateNikki);
 
 // DELETE
-router.delete('/:slug', conDeleteNikki);
+router.delete('/:slug', authMiddleware, conDeleteNikki);
 
 
 export default router;
