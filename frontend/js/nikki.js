@@ -19,19 +19,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   loadNikkicards();
-  // loadCorsTest();
   
-  async function loadCorsTest() {
-    try {
-      const res = await fetch('http://localhost:5000/api/nikki', { credentials: 'include' } )
-      if (!res.ok) throw new Error('sum ting wong');
-      const lol = await res.json();
-      console.log('data loaded')
-      console.log(lol.data);
-    } catch(err){
-      console.log(err.message);
-    }
-  }
+  document.getElementById("login-toggle").addEventListener("click", () => {
+      document.getElementById("funny-box").classList.toggle("open");
+    });
 
   // FETCHING AND STUFF LITERAL MAIN DATA FETCHER
   async function loadNikkicards() {

@@ -87,22 +87,36 @@
           <!-- PAGINATION -->
           <nav class="pagination">
             <button class="pag-btn" value="prev">Previous</button>
-            <div id="pageslol">
-            </div>
+            <div id="pageslol"></div>
             <button class="pag-btn" value="next">Next</button>
           </nav>
           <!-- SEARCH -->
-           <div class="search">
+          <div class="search">
             <h3>Search</h3>
-            <input id="searchInput">
-           </div>
+            <input id="searchInput" />
+          </div>
         </div>
-
         <div class="calenpanel">
           <h1 id="title">Calendar</h1>
         </div>
       </section>
+
+      <!-- LOGIN FORM -->
+      <button class="login-toggle-btn" id="login-toggle" title="Login">
+        <i data-lucide="key-round"></i>
+      </button>
+
+      <div class="login-box" id="funny-box">
+        <h2>Who tf are you?</h2>
+    
+        <input type="text" placeholder="Username" autocomplete="off"/>
+        <input type="password" placeholder="Password"  autocomplete="off" />
+
+        <button class="login-btn">Login</button>
+      </div>
+
     </main>
+
     <!-- CARD SAMPLE
     <a class="nikki-card" href="../../404.html">
             <div class="NC-title">
@@ -122,5 +136,9 @@
           </a>
     -->
     <script src="../../js/nikki.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
   </body>
 </html>
