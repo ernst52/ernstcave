@@ -21,10 +21,10 @@ export async function serviceCreateNikki(slug, title, create_date, preview, tags
 }
 
 // PUT
-export async function serviceUpdateNikki(title, preview, tags, content, slug) {
+export async function serviceUpdateNikki(title, preview, tags, nikki_content, slug) {
     const checkSlugExists = await fetchNikkiBySlug(slug);
     if (checkSlugExists) {
-        return await updateNikki(title, preview, tags, content, slug);
+        return await updateNikki(title, preview, tags, nikki_content, slug);
     } else {
         throw new Error("Entry does not exist!")
     };

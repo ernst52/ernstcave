@@ -3,6 +3,7 @@ import dotenv from 'dotenv'; // For .env
 import helmet from 'helmet'; // For securing thing automatically setting a bunch of HTTP security headers 
 import morgan from 'morgan'; // for logging HTTP requests
 import cookieParser from 'cookie-parser';
+import cors from 'cors';
 
 import pool from './src/config/db.js'; // Pool, so every request won't opens a brand new connection
 // With this app starts → pool opens 10 connections and keeps them ready
@@ -25,6 +26,10 @@ app.use(helmet()); // It just quietly sets secure HTTP headers on every response
 app.use(morgan('dev')); // For logging every request with method, path, status code and response time.
 app.use(express.json()); // For turning fetched json into readable chunks used to be const bodyParser = require('body-parser'); but that's ancient
 app.use(cookieParser()); // Make cookies readable
+app.use(cors({
+    origin: 'http://127.0.0.1:5500',
+    credentials: true
+}));
 
 // MAIN
 

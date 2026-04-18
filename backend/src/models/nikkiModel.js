@@ -27,9 +27,9 @@ export async function createNikki(slug, title, create_date, preview, tags, nikki
 }
 
 // PUT or PATCH?? For a journal entry editor where you're editing title, content etc all at once PUT makes more sense.
-export async function updateNikki(title, preview, tags, content, slug){
+export async function updateNikki(title, preview, tags, nikki_content, slug){
     const result = await pool.query('UPDATE nikki SET title = $1, preview = $2, tags = $3, nikki_content = $4 WHERE slug = $5', 
-        [title, preview, tags, content, slug])
+        [title, preview, tags, nikki_content, slug])
     return result.rows[0];
 }
 

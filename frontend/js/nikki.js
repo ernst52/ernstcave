@@ -19,13 +19,26 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   loadNikkicards();
+  // loadCorsTest();
+  
+  async function loadCorsTest() {
+    try {
+      const res = await fetch('http://localhost:5000/api/nikki', { credentials: 'include' } )
+      if (!res.ok) throw new Error('sum ting wong');
+      const lol = await res.json();
+      console.log('data loaded')
+      console.log(lol.data);
+    } catch(err){
+      console.log(err.message);
+    }
+  }
 
   // FETCHING AND STUFF LITERAL MAIN DATA FETCHER
   async function loadNikkicards() {
     try {
       // FETCHING
       loader.style.display = "block";
-
+      /* LEGACY
       const res = await fetch("../../../content/nikki.json");
       if (!res.ok) throw new Error("Nikkis not found LOL");
       const data = await res.json();
@@ -36,10 +49,14 @@ document.addEventListener("DOMContentLoaded", () => {
         //await Promise or else it'll feed [promise, promise, promise] into displayNikkis()
         entries.map(loadEntryFromMarkdown), // Manipulate each array 1 2 3
       );
-
+      */
+      const res = await fetch('http://localhost:5000/api/nikki', { credentials: 'include' } )
+      if (!res.ok) throw new Error("Nikkis not found LOL");
+      const dataLol = await res.json();
+      const fullEntries = dataLol.data;
       console.log(fullEntries); // Test
 
-      // FILTER AND LOAD FEATURE!!!
+      // TAG AND SORT FILTER!!!
       let activeTag = "all";
       let activeSort = "newest"; //These are for centralized data, before this it was trapped in each private function(forEach) and were doing things on themself
       // I mean yeah everything and logic was inside each buttons not the new function below
@@ -133,9 +150,9 @@ document.addEventListener("DOMContentLoaded", () => {
         result = result.slice();
 
         if (activeSort === "newest") {
-          result.sort((a, b) => b.id - a.id);
+          result.sort((a, b) => b.nikki_id - a.nikki_id);
         } else if (activeSort === "oldest") {
-          result.sort((a, b) => a.id - b.id);
+          result.sort((a, b) => a.nikki_id - b.nikki_id);
         }
 
         // SEARCH FILTER
@@ -274,7 +291,11 @@ document.addEventListener("DOMContentLoaded", () => {
         } */
       }
     } catch (err) {
-      displayError(err.message);
+      if (err.name === 'TypeError') { // TypeError is what browsers throw when fetch fails due to network issues like server down, CORS blocked etc.
+        displayError('Cannot reach server!');
+    } else {
+        displayError(err.message);
+    }
     } finally {
       loader.style.display = "none";
     }
@@ -346,6 +367,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // DOM FACTORY
   function createCard(entry) {
     const card = document.createElement("a");
+    const date = entry.create_date
+    const formattedDate = new Date(date).toLocaleDateString('en-CA');
+
     card.href = `nikkipage.html?slug=${entry.slug}`;
     card.classList.add("nikki-card");
 
@@ -353,7 +377,7 @@ document.addEventListener("DOMContentLoaded", () => {
     cardTitle.classList.add("NC-title");
     cardTitle.innerHTML = `
         <h2>${entry.title}</h2>
-        <p class="NC-date">${entry.date}</p>
+        <p class="NC-date">${formattedDate}</p>
     `;
 
     const cardContent = document.createElement("div");
