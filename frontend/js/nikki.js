@@ -1,5 +1,5 @@
 // MAIN LIST LOADING SYSTEM
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => { // Here from isLoggedIn
   // Card vars
   const cardlist = document.querySelector(".nikki-list");
   const loader = document.getElementById("loader");
@@ -12,6 +12,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const select = document.getElementById("table-size");
   const pageBtns = document.querySelectorAll(".pag-btn");
   const searchInput = document.getElementById("searchInput");
+  // Loin btn vars
+  const loginToggle = document.getElementById("login-toggle")
+  const loginUsername = document.getElementById("loginUsername")
+  const loginPassword = document.getElementById("loginPassword")
+  const loginButton = document.getElementById("login-button")
+  const logoutButton = document.getElementById("logout-button")
 
   // sortBtns.classList.add("tag-btn"); THIS DOES NOT WORK! .querySelectorAll RETURNS NODE LIST NOT SINGLE BUTTON Like you know you have many buttons using the same class
   sortBtns.forEach((sBtn) => {
@@ -20,9 +26,96 @@ document.addEventListener("DOMContentLoaded", () => {
 
   loadNikkicards();
   
-  document.getElementById("login-toggle").addEventListener("click", () => {
+  // LOGIN STUFF
+  // Check if logged in or not
+  const isLoggedIn = await checkAuth(); // You're inside DOMcontentloaded, add async to it or it won't work
+
+  console.log(`Locked-in: ${isLoggedIn}`)
+
+  async function checkAuth() {
+    try {
+      const res = await fetch('http://localhost:5000/api/admin/verify', { credentials: 'include' });
+      const data = await res.json();
+      return data.loggedIn ?? false;
+    } catch(err){
+      return false;
+    }
+  }
+  
+  // Login Toggle
+  loginToggle.addEventListener("click", () => {
       document.getElementById("funny-box").classList.toggle("open");
     });
+  
+  // Login execute
+  let inputUser;
+  let inputPass;
+
+  loginButton.addEventListener("click", () => {
+    inputUser = loginUsername.value;
+    inputPass = loginPassword.value;
+
+    postLogin(inputUser, inputPass);
+  })
+
+  // POST login
+  async function postLogin(inputUser, inputPass) {
+    try {
+      const res = await fetch('http://localhost:5000/api/admin', {
+        method: "POST",
+        credentials: 'include', // Important don't forgot!
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: inputUser,
+          password: inputPass
+        }),
+      });
+
+      const data = await res.json(); 
+
+      if (!res.ok) {
+        throw new Error(data?.error || `Response status: ${res.status}`)
+      }
+
+      console.log(data);
+      console.log(data.message);
+      window.location.reload(); 
+      
+    } catch (err) {
+      displayError(err.message);
+    }
+  }
+
+  // Logout stuff
+  if (isLoggedIn) logoutButton.style.display = "block";
+
+  logoutButton.addEventListener("click", () => {
+    postLogout();
+  })
+
+  // POST logout
+  async function postLogout() {
+    try {
+      const res = await fetch('http://localhost:5000/api/admin/logout', {
+        method: "POST",
+        credentials: 'include',
+      });
+
+      const data = await res.json();
+
+      if(!res.ok) {
+        throw new Error(data?.error || `Response status: ${res.status}`)
+      }
+
+      console.log(data.message);
+      window.location.reload(); // Refresh page
+
+    } catch (err) {
+      displayError(err.message)
+    }
+  }
 
   // FETCHING AND STUFF LITERAL MAIN DATA FETCHER
   async function loadNikkicards() {

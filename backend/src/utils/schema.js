@@ -15,3 +15,8 @@ export const updateNikkiSchema = Joi.object({
     tags: Joi.array().items(Joi.string()).required(),
     nikki_content: Joi.string().required(),
 });
+
+export const loginAdmin = Joi.object({
+    username: Joi.string().required(),
+    password: Joi.string().required(),
+});

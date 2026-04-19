@@ -22,14 +22,15 @@ app.get('/', (req, res) =>{
 // CONFIGS
 dotenv.config(); // Loads env file into process.env
 const app = express(); // Using express
+app.use(express.static('../frontend')); // FOR NOW
 app.use(helmet()); // It just quietly sets secure HTTP headers on every response.
 app.use(morgan('dev')); // For logging every request with method, path, status code and response time.
 app.use(express.json()); // For turning fetched json into readable chunks used to be const bodyParser = require('body-parser'); but that's ancient
 app.use(cookieParser()); // Make cookies readable
 app.use(cors({
-    origin: 'http://127.0.0.1:5500',
+    origin: 'http://localhost:5000',
     credentials: true
-}));
+})); // This config applies to all routes
 
 // MAIN
 
@@ -54,6 +55,7 @@ pool.query('SELECT NOW()', (err, res) => { // SELECT NOW() just returns the curr
 // PORT STUFF
 const PORT = process.env.PORT; // Picking up PORT from .env
 app.listen(PORT, () => console.log(`Sever running on port: http://localhost:${PORT}`));
+app.listen(PORT, () => console.log(`Come here bro: http://localhost:5000/pages/nikki/nikki.html`));
 
 /* Walkthrough example 
 POST /api/nikki

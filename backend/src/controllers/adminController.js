@@ -26,14 +26,14 @@ export async function conLoginAdmin (req, res, next) {
         res.cookie("jwt", loginAdmin, { // loginAdmin returned token so it can be used here
             httpOnly: true,
             secure: process.env.NODE_ENV === "production", // only HTTPS in production
-            sameSite: "strict", // blocks cross-site requests (helps prevent CSRF)
+            sameSite: "lax", // blocks cross-site requests (helps prevent CSRF) if it's strict. Now I use lax lol it didn't work
             maxAge: (1000 * 60 * 60 * 24) * 7
         });
         
         res.status(200).json({
             success: true,
             message: 'Login successfully!',
-            // token: loginAdmin don't do it lol it'll leak data since it'll store in localstorage unless you're testing
+            // token: loginAdmin | don't do it lol it'll leak data since it'll store in localstorage unless you're testing
         });  
 
         console.log("Login successfully")
@@ -43,6 +43,10 @@ export async function conLoginAdmin (req, res, next) {
         if (err.message === "Username does not exist!") err.status = 400;
         next(err);
     }
+}
+// Verify thingy idk
+export async function verifyAdmin(req, res) {
+    res.json({ success: true, loggedIn: true });
 }
 
 // Logout
