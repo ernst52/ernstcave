@@ -18,17 +18,18 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
   const loginPassword = document.getElementById("loginPassword")
   const loginButton = document.getElementById("login-button")
   const logoutButton = document.getElementById("logout-button")
+  // CRUD
+  const addEntryButton = document.getElementById("entry-add-button");
 
   // sortBtns.classList.add("tag-btn"); THIS DOES NOT WORK! .querySelectorAll RETURNS NODE LIST NOT SINGLE BUTTON Like you know you have many buttons using the same class
   sortBtns.forEach((sBtn) => {
     sBtn.classList.add("tag-btn");
   });
 
-  loadNikkicards();
-  
-  // LOGIN STUFF
   // Check if logged in or not
-  const isLoggedIn = await checkAuth(); // You're inside DOMcontentloaded, add async to it or it won't work
+  let isLoggedIn = false;  // starts as false or lese it became promise
+  isLoggedIn = await checkAuth(); // You're inside DOMcontentloaded, add async to it or it won't work
+  loadNikkicards(isLoggedIn);
 
   console.log(`Locked-in: ${isLoggedIn}`)
 
@@ -41,7 +42,15 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
       return false;
     }
   }
-  
+
+  // CRUD controls - the rest is inside createCard() at bottom
+  if (isLoggedIn) addEntryButton.style.display = "block";
+  addEntryButton.addEventListener("click", () => {
+    console.log("add nikki")
+  });
+
+  // LOGIN STUFF
+
   // Login Toggle
   loginToggle.addEventListener("click", () => {
       document.getElementById("funny-box").classList.toggle("open");
@@ -118,7 +127,7 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
   }
 
   // FETCHING AND STUFF LITERAL MAIN DATA FETCHER
-  async function loadNikkicards() {
+  async function loadNikkicards(isLoggedIn) {
     try {
       // FETCHING
       loader.style.display = "block";
@@ -159,7 +168,7 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
           event.currentTarget.classList.add("tag-btnClicked"); //currentTarget is limited to event stuff only!
           currentPage = 1; // Re-click page button
 
-          applyFilterAndSort(); // Wonder why no var being passes down? because applyfilter function is also inside loadnikkis!
+          applyFilterAndSort(isLoggedIn); // Wonder why no var being passes down? because applyfilter function is also inside loadnikkis!
         }); // JS lets inner functions access variables from their parent function.
       });
 
@@ -173,7 +182,7 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
 
           event.currentTarget.classList.add("tag-btnClicked");
 
-          applyFilterAndSort();
+          applyFilterAndSort(isLoggedIn);
         });
       });
 
@@ -188,17 +197,17 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
         pageSize = val === "all" ? "all" : parseInt(val);
         currentPage = 1; // Re-click page button
 
-        applyFilterAndSort();
+        applyFilterAndSort(isLoggedIn);
       });
       // Page shuffle
       pageBtns.forEach((btn) => {
         btn.addEventListener("click", ({ currentTarget }) => {
           if (currentTarget.value === "prev" && currentPage > 1) {
             currentPage--;
-            applyFilterAndSort();
+            applyFilterAndSort(isLoggedIn);
           } else if (currentTarget.value === "next" && currentPage < totalPages) {
             currentPage++;
-            applyFilterAndSort();
+            applyFilterAndSort(isLoggedIn);
           }
         });
       });
@@ -206,14 +215,14 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
       searchInput.addEventListener("input", () =>{
         const val = searchInput.value; //Every time the event fires, a new val is created inside that callback. It doesn’t “remember” the old one, so const works
         activeSearch = val.toLowerCase().trim(); // String(val) is unnecessary The value from an input is already a string
-        applyFilterAndSort();
+        applyFilterAndSort(isLoggedIn);
       })
 
       allBtn.click();
       newestBtn.click();
 
       // MAIN SORTING FUNCTION AND LET ME FUCKING SLEEP AHHHH
-      function applyFilterAndSort() {
+      function applyFilterAndSort(isLoggedIn) {
         let result = fullEntries;
 
         //TAG FILTER
@@ -249,7 +258,7 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
 
         //PAGINATION!!!!
         if (pageSize === "all") {
-          displayNikkis(result);
+          displayNikkis(result, isLoggedIn);
           console.log(`Showing ${pageSize} entries`);
         } else {
           //FYI result.length to know total entires
@@ -259,13 +268,13 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
           const paginated = result.slice(start, end);
           console.log(`Showing ${pageSize} entries`);
 
-          displayNikkis(paginated);
+          displayNikkis(paginated, isLoggedIn);
         }
 
         // PAGINATION BUTTONS
         totalPages = getTotalPages(result.length);
 
-        updatePaginationButtons(totalPages);
+        updatePaginationButtons(totalPages, isLoggedIn);
       }
 
       // FOR PAGINATION BUTTONS
@@ -274,7 +283,7 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
         return Math.ceil(resultLength / pageSize);
       }
 
-      function updatePaginationButtons(totalPages) {
+      function updatePaginationButtons(totalPages, isLoggedIn) {
         const pageBtns = document.getElementById("pageslol");
         pageBtns.innerHTML = ""; //Do this always, because it'll load 2 times
 
@@ -320,7 +329,7 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
                 if (event.key === "Enter") {
                   const val = Number(pageInput.value);
                   if (val <= totalPages && val >= 1) currentPage = val;
-                  applyFilterAndSort();
+                  applyFilterAndSort(isLoggedIn);
                 }
               })
 
@@ -342,7 +351,7 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
             btn.addEventListener("click", () => {
               currentPage = val; // We're implanting this function into every single generated button while loopin. .forEach doesn't work since btn isn't a list
 
-              applyFilterAndSort();
+              applyFilterAndSort(isLoggedIn);
             });
 
             if (val === currentPage) {
@@ -430,13 +439,15 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
   }
 
   // MAIN DISPLAY CARDSSS
-  function displayNikkis(nikki) {
+  function displayNikkis(nikki, isLoggedIn) {
     //nikki came from const fullEntries at the first async function
     cardlist.innerHTML = "";
 
-    nikki.forEach((entry) => {
-      cardlist.appendChild(createCard(entry));
+    nikki.forEach((entry, index) => { // index used to be isLoggedIn but it doesn't work because forEach thingy idk
+      cardlist.appendChild(createCard(entry, isLoggedIn));
     });
+   
+    lucide.createIcons(); // or else the icons disappears lol
     /*
     nikki
       .slice() // make a copy so og doesn't mess up. Still works without it for some reason tho, so I think it's safe guard?
@@ -449,14 +460,19 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
   }
 
   // DOM FACTORY
-  function createCard(entry) {
-    const card = document.createElement("a");
+  function createCard(entry, isLoggedIn) { // You need to pass it down bro
+    const card = document.createElement("div");
+    const cardLink = document.createElement('a');
+    
+    // date thing
     const date = entry.create_date
     const formattedDate = new Date(date).toLocaleDateString('en-CA');
 
-    card.href = `nikkipage.html?slug=${entry.slug}`;
+    cardLink.href = `nikkipage.html?slug=${entry.slug}`;
     card.classList.add("nikki-card");
+    cardLink.classList.add("nikki-link")
 
+    // title
     const cardTitle = document.createElement("div");
     cardTitle.classList.add("NC-title");
     cardTitle.innerHTML = `
@@ -464,11 +480,15 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
         <p class="NC-date">${formattedDate}</p>
     `;
 
+    // content
     const cardContent = document.createElement("div");
     cardContent.classList.add("NC-content");
     cardContent.innerHTML = `
         <p style="text-indent: 2em;">${entry.preview}</p>
     `;
+
+    const contentBottom = document.createElement("div");
+    contentBottom.classList.add("NC-bottom-wrapper")
 
     let cardTagList = document.createElement("ul");
     cardTagList.classList.add("NC-taglist");
@@ -479,16 +499,61 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
       li.textContent = tag.charAt(0).toUpperCase() + tag.slice(1);
       cardTagList.appendChild(li);
     });
-    cardContent.appendChild(cardTagList);
 
+    contentBottom.appendChild(cardTagList);
+
+    // show CRUD
+    if (isLoggedIn) {
+      const crudBtns = document.createElement("div");
+      crudBtns.classList.add("crud-btns-wrap")
+      // lucide.createIcons(); Yeah just don't put it here, it'll spam loading and somehows only loaded 4 times
+
+      // edit btn
+      const crudEditButton = document.createElement("button");
+      crudEditButton.classList.add("crud-btn")
+      crudEditButton.value = "edit";
+      const editIcon = document.createElement("i");
+      editIcon.setAttribute("data-lucide", "pencil");
+      crudEditButton.appendChild(editIcon);
+
+      // delete btn
+      const crudDeleteButton = document.createElement("button");
+      crudDeleteButton.classList.add("crud-btn")
+      crudDeleteButton.value = "delete";
+      const deleteIcon = document.createElement("i");
+      deleteIcon.setAttribute("data-lucide", "trash");
+      crudDeleteButton.appendChild(deleteIcon);
+
+      // build
+      crudBtns.appendChild(crudEditButton);
+      crudBtns.appendChild(crudDeleteButton);
+      contentBottom.appendChild(crudBtns);
+
+      // CRUD CONTROLS
+      crudEditButton.addEventListener("click", (e) => {
+        e.preventDefault();
+        console.log(`Editing ${entry.slug}`);
+      });
+
+      crudDeleteButton.addEventListener("click", (e) => {
+        e.preventDefault();
+        console.log(`Deleting ${entry.slug}`);
+      });
+    }
+
+    cardContent.appendChild(contentBottom);
+
+    card.appendChild(cardLink);
     card.appendChild(cardTitle);
     card.appendChild(cardContent);
+
     return card;
   }
 });
 
 /* HTML SAMPLE
-<a class="nikki-card" href="../../404.html">
+<div class="nikki-card">
+            <a class="nikki-link" href="../../404.html"></a>
             <div class="NC-title">
               <h2>Kaguya molested a bamboo today!</h2>
               <p class="NC-date">2/28/26</p>
@@ -498,10 +563,20 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
                 ta ta ta take take take omg kaguya molested a fucking bamboo!
                 wow wow wow wow wow WOW!
               </p>
-              <ul class="NC-taglist">
-                <li class="NC-tag">Bullshit</li>
-                <li class="NC-tag">Test</li>
-              </ul>
+              <div class="NC-bottom-wrapper">
+                <ul class="NC-taglist">
+                  <li class="NC-tag">Bullshit</li>
+                 <li class="NC-tag">Test</li>
+               </ul>
+               <div class="crud-btns-wrap">
+                <button class="crud-btn" value="edit">
+                  <i data-lucide="pencil"></i>
+                </button>
+                <button class="crud-btn" value="delete">
+                  <i data-lucide="trash"></i>
+                </button>
+                </div>
+              </div>
             </div>
-          </a>
+          </div>
 */
