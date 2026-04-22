@@ -20,6 +20,8 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
   const logoutButton = document.getElementById("logout-button")
   // CRUD
   const addEntryButton = document.getElementById("entry-add-button");
+  const formMenuOverlay = document.getElementById("form-overlay-id");
+  const closeFormMenu = document.getElementById("form-close-button")
 
   // sortBtns.classList.add("tag-btn"); THIS DOES NOT WORK! .querySelectorAll RETURNS NODE LIST NOT SINGLE BUTTON Like you know you have many buttons using the same class
   sortBtns.forEach((sBtn) => {
@@ -43,11 +45,95 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
     }
   }
 
-  // CRUD controls - the rest is inside createCard() at bottom
+  // CRUD CONTROLS - the rest is inside createCard() at bottom
+
+  // Create entry
   if (isLoggedIn) addEntryButton.style.display = "block";
+
   addEntryButton.addEventListener("click", () => {
-    console.log("add nikki")
+    formMenuOverlay.classList.toggle("open");
   });
+
+  closeFormMenu.addEventListener("click", () => {
+    formMenuOverlay.classList.toggle("open");
+  })
+
+  // Create form main
+  const formSubmitBtn = document.getElementById("entry-submit-button");
+  const formSlug = document.getElementById("form-slug");
+  const formTitle = document.getElementById("form-title");
+  const formCD = document.getElementById("form-cd");
+  const formPreview = document.getElementById("form-preview");
+  const formTags = document.getElementById("form-tags");
+  const formContent = document.getElementById("form-content");
+
+  // Get maxjour for submit btn
+  let maxJour = await getMaxJour();
+  // Submit btn
+  formSubmitBtn.addEventListener("click", () => {
+    // vars
+    const slug = `jour${maxJour+1}`
+    const title = formTitle.value;
+    const create_date = new Date(formCD.value).toLocaleDateString('en-CA');
+    const preview = formPreview.value;
+    const tags = formTags.value
+      .split(',')  // "dev, bullshit, test" --> ["dev", " bullshit", " test"]
+      .map(tag => tag.trim())  // --> ["dev", "bullshit", "test"]
+      .filter(tag => tag.length > 0); // removes empty strings if user types "dev,,test"
+    const nikki_content =  formContent.value;
+
+    postForm({ slug, title, create_date, preview, tags, nikki_content});
+  });
+  
+  // Get maxjour
+  async function getMaxJour() {
+  try {
+    const res = await fetch('http://localhost:5000/api/nikki', { credentials: 'include' })
+    if (!res.ok) throw new Error("Data not found LOL")
+    const dataLol = await res.json();
+    const entries = dataLol.data;
+    const jourEntries = entries.filter( // Filter out entires that doesn't contains jourX
+      (e) => e.slug && e.slug.startsWith("jour"),
+    );
+    // Something to keep in mind for later this could be a dedicated endpoint like GET /api/nikki/count or Postgres could just return MAX(nikki_id) directly. 
+    const max =  Math.max(
+      ...jourEntries.map((e) => parseInt(e.slug.replace("jour", ""))),
+    ); // For this if confuse, example below.
+    // const mapExample = entries.map((e) => parseInt(e.slug.replace("jour", "")));
+    // This will transform each entires and you get result like [ 1, 5, 12, 3, 20 ]
+    // Then const max = Math.max(...mapExample) --> Gets the highest number in mapExample array!
+    return max;
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+  // POST form
+  async function postForm(formData) {
+    try {
+      const res = await fetch('http://localhost:5000/api/nikki', {
+        method: "POST",
+        credentials: 'include',
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data?.error || `Response status: ${res.status}`)
+      }
+
+      console.log(data);
+      console.log(data.message);
+      window.location.reload(); 
+
+    } catch(err) {
+      displayError(err.message);
+    }
+  }
 
   // LOGIN STUFF
 

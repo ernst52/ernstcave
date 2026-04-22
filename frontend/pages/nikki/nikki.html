@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nikki</title>
     <link rel="stylesheet" href="../../css/nikki.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2&display=swap" rel="stylesheet">
   </head>
   <body>
     <main class="layout">
@@ -64,11 +65,15 @@
       <section class="content">
         <div class="content-header">
           <h1 id="content-title">Nikki</h1>
-          <button class="add-entry-btn" id="entry-add-button" style="display:none;">
+          <button
+            class="add-entry-btn"
+            id="entry-add-button"
+            style="display: none"
+          >
             <i data-lucide="square-plus"></i>
           </button>
         </div>
-        
+
         <div class="nikki-list">
           <p id="loader">Loading...</p>
         </div>
@@ -115,14 +120,54 @@
 
       <div class="login-box" id="funny-box">
         <h2>Who tf are you?</h2>
-    
-        <input type="text" placeholder="Username" autocomplete="off" id="loginUsername"/>
-        <input type="password" placeholder="Password"  autocomplete="off" id="loginPassword" />
+
+        <input
+          type="text"
+          placeholder="Username"
+          autocomplete="off"
+          id="loginUsername"
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          autocomplete="off"
+          id="loginPassword"
+        />
 
         <button class="login-btn" id="login-button">Login</button>
-        <button class="logout-btn" id="logout-button" style="display:none;">Logout</button>
+        <button class="logout-btn" id="logout-button" style="display: none">
+          Logout
+        </button>
       </div>
 
+      <!-- ADD FORM -->
+      <div class="form-overlay" id="form-overlay-id">
+        <form class="form-box">
+          <div class = form-box-header>
+            <h2>Add Entry</h2>
+            <button type="button" class="form-close-btn" id="form-close-button">
+              <i data-lucide="square-x"></i>
+            </button>
+          </div>
+      
+          <label>Title</label>
+          <input type="text" name="title" placeholder="title lol" id="form-title"/>
+
+          <label>Create Date</label>
+          <input type="date" name="create_date" id="form-cd"/>
+
+          <label>Preview</label>
+          <input type="text" name="preview" placeholder="first paragraph of the content" id="form-preview"/>
+
+          <label>Tags</label>
+          <input type="text" name="tags" placeholder="example: dev,learning" id="form-tags"/>
+
+          <label>Content</label>
+          <textarea name="nikki_content" placeholder="Write whatever" id="form-content"></textarea>
+
+          <button type="button" class="entry-submit-btn" id="entry-submit-button">Add</button>
+        </form>
+      </div>
     </main>
 
     <!-- CARD SAMPLE
