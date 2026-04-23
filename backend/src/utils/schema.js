@@ -12,8 +12,7 @@ export const createNikkiSchema = Joi.object({
 export const updateNikkiSchema = Joi.object({
     title: Joi.string().required(),
     preview: Joi.string().required(),
-    tags: Joi.array().items(Joi.string()).required(),
-    nikki_content: Joi.string().required(),
+    tags: Joi.array().items(Joi.string()).required()
 });
 
 export const loginAdmin = Joi.object({

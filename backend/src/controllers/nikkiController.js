@@ -83,8 +83,8 @@ export async function conCreateNikki (req, res, next) {
 export async function conUpdateNikki (req, res, next) {
     try {
         const { slug } = req.params;
-        const { title, preview, tags, nikki_content } = req.body; // The destructuring key must match exactly what's sent in the request body!
-        const updateNikki = await serviceUpdateNikki(title, preview, tags, nikki_content, slug);
+        const { title, preview, tags } = req.body; // The destructuring key must match exactly what's sent in the request body!
+        const updateNikki = await serviceUpdateNikki(title, preview, tags, slug);
 
         console.log('Nikki sucessfully updated')
         res.status(200).json({

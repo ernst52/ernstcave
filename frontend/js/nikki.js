@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
     }
   }
 
-  // CRUD CONTROLS - the rest is inside createCard() at bottom
+  // CRUD CONTROLS // - the rest is inside createCard() at bottom
 
   // Create entry
   if (isLoggedIn) addEntryButton.style.display = "block";
@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
     formMenuOverlay.classList.toggle("open");
   })
 
-  // Create form main
+  // CREATE FORM
   const formSubmitBtn = document.getElementById("entry-submit-button");
   const formSlug = document.getElementById("form-slug");
   const formTitle = document.getElementById("form-title");
@@ -135,7 +135,107 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
     }
   }
 
-  // LOGIN STUFF
+  // EDIT BUTTON
+  // For buttons, see at DOM factory.
+  const EditMenuOverlay = document.getElementById("edit-overlay-id");
+  const closeEditMenu = document.getElementById("edit-close-button");
+  const saveEditBtn = document.getElementById("edit-submit-button");
+  
+  let editTitle = document.getElementById("edit-title");
+  let editPreview = document.getElementById("edit-preview");
+  let editTags = document.getElementById("edit-tags");
+
+  closeEditMenu.addEventListener("click", () => {
+    EditMenuOverlay.classList.toggle("open");
+  })
+
+  function openEditForm (entry){
+    EditMenuOverlay.classList.toggle("open");
+    console.log(`Editing ${entry.slug}`)
+
+    editTitle.value = entry.title;
+    editPreview.value = entry.preview;
+    editTags.value = entry.tags;
+
+    // saveEditBtn.addEventListener("click", () => { }) Don't fucking to it, it'll just stack the evenlistender pile so you're updating the previous one too
+    saveEditBtn.onclick = () => {
+      const title = editTitle.value;
+      // const slug = entry.slug you DON'T send it down, joi won't allow and const { slug } = req.params; in controller already knew it
+      const preview = editPreview.value;
+      const tags = editTags.value.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0);
+
+      putEdit(entry.slug, { title, preview, tags });
+    };
+  };
+
+  // PUT Edit
+  async function putEdit(slug, editedData) {
+    try {
+      const res = await fetch(`http://localhost:5000/api/nikki/${slug}`, {
+        method: "PUT",
+        credentials: 'include',
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(editedData),
+      });
+
+      const data = await res.json();
+
+      if(!res.ok) {
+        throw new Error(data?.error || `Response status: ${res.status}`)
+      }
+
+      console.log(data);
+      console.log(data.message);
+      window.location.reload(); 
+
+    } catch(err) {
+      displayError(err.message);
+    }
+  }
+
+  // Delete button
+  const deleteConfirmOverlay = document.getElementById("delete-overlay-id");
+  const cancelDeleteBtn = document.getElementById("delete-cancel-button")
+  const confirmDeleteBtn = document.getElementById("delete-confirm-button")
+  
+  cancelDeleteBtn.addEventListener("click", () => {
+    deleteConfirmOverlay.classList.toggle("open");
+  })
+
+  function openDeleteConfirm (entry){
+    deleteConfirmOverlay.classList.toggle("open");
+
+    confirmDeleteBtn.onclick = () => {
+      deleteEntry(entry.slug);
+    }
+  }
+
+  // DELETE entry
+  async function deleteEntry(slug) {
+    try {
+      const res = await fetch(`http://localhost:5000/api/nikki/${slug}`, {
+        method: "DELETE",
+        credentials: 'include',
+      });
+
+      const data = await res.json();
+
+      if(!res.ok) {
+        throw new Error(data?.error || `Response status: ${res.status}`)
+      }
+
+      console.log(data);
+      console.log(data.message);
+      window.location.reload(); 
+
+    } catch(err) {
+      displayError(err.message);
+    }
+  }
+
+  // LOGIN STUFF //
 
   // Login Toggle
   loginToggle.addEventListener("click", () => {
@@ -615,15 +715,19 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
       crudBtns.appendChild(crudDeleteButton);
       contentBottom.appendChild(crudBtns);
 
-      // CRUD CONTROLS
+      // CRUD CONTROLS //
+      
+      // Edit Btn
       crudEditButton.addEventListener("click", (e) => {
         e.preventDefault();
-        console.log(`Editing ${entry.slug}`);
+        const currentEntry = entry
+        openEditForm(currentEntry);
       });
 
       crudDeleteButton.addEventListener("click", (e) => {
         e.preventDefault();
-        console.log(`Deleting ${entry.slug}`);
+        const currentEntry = entry
+        openDeleteConfirm (currentEntry);
       });
     }
 

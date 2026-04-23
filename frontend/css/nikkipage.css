@@ -41,9 +41,41 @@ img{
     border-radius: .625rem;
 }
 
-#title{
-    margin: 10px;
-    text-align: center;
+.content-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#content-title {
+  margin: 10px;
+  text-align: center;
+}
+
+.markdown-body {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.add-entry-btn { /* uh actually edit btn */
+  position: absolute;
+  right: 15px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background: transparent;
+  color: #c6d4df;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-entry-btn:hover {
+  color: #6491e4
 }
 
 #back{
@@ -68,18 +100,98 @@ img{
     width: 700px;
     height: 800px;
     border-radius: .625rem;
+    overflow: hidden;  /*Add this always it's making screen has white space below*/
 }
 
 .nikkicontent{
-    display: flex;
-    flex-direction: column;
     height: 700px; /*Give this so scroll bar appears*/
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: thin;
     scrollbar-color: #505069 transparent;
+    display: block;
+    padding: 10px;
 }
 
+.nikkicontent.open{
+    display: none;
+}
+
+/* TUFF EDIT */
+.content-edit{
+    display: flex;
+    flex-direction: column;
+    height: 650px; 
+    width: 100%;
+    padding: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #505069 transparent;
+    font-family: inherit;
+    border-radius: 4px;
+    border: 1px solid #3d6680;
+    background: #0f1a24;
+    color: #c6d4df;
+    outline: none;
+    opacity: 0;
+    pointer-events: none; 
+}
+
+.content-edit.open{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* EDIT BUTTON */
+
+.edit-btn-wrappers{
+  display: none;
+  margin-top: 10px;
+  gap: 10px
+}
+
+.edit-btn-wrappers.open{
+  display: block;
+}
+
+/* confirm */
+.edit-save-btn {
+  font-family: inherit;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  background: #5a2a2a;
+  color: #c6d4df;
+  cursor: pointer;
+  transition: 0.15s;
+  font-size: 1.2em;
+}
+
+.edit-save-btn:hover {
+  background: #f46666;
+  color: #0b141c;
+}
+
+/* cancel */
+.edit-cancel-btn {
+  font-family: inherit;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  background: #2a3f5a;
+  color: #c6d4df;
+  cursor: pointer;
+  transition: 0.15s;
+  font-size: 1.2em;
+}
+
+.edit-cancel-btn:hover {
+  background: #66c0f4;
+  color: #0b141c;
+}
+
+/*THE REST*/
 #nikkientry{
     margin: 0px 10px;
 }
@@ -164,4 +276,112 @@ img{
     border-radius: .4rem;
     text-decoration: none; 
     color: inherit;
+}
+
+/* LOGIN FORM */
+.login-toggle-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #16202d;
+  border: 1px solid #3d6680;
+  color: #c6d4df;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+.login-toggle-btn:hover {
+  background: #2a3f5a;
+  color: #66c0f4;
+  border-color: #66c0f4;
+}
+
+/* login box */
+.login-box {
+  position: fixed;
+  bottom: 85px;
+  right: 24px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+
+  width: 280px;
+  padding: 24px;
+  background: #16202d;
+  border: 1px solid #3d6680;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.login-box.open {
+  max-height: 420px;
+  opacity: 1;
+  pointer-events: all;
+}
+
+.login-box h2 {
+  margin: 0 0 10px;
+  color: #c6d4df;
+  text-align: center;
+}
+
+/* inputs */
+.login-box input {
+  font-family: inherit;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #3d6680;
+  background: #0f1a24;
+  color: #c6d4df;
+  outline: none;
+}
+
+.login-box input:focus {
+  border-color: #66c0f4;
+}
+
+/* button */
+.login-btn {
+  font-family: inherit;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  background: #2a3f5a;
+  color: #c6d4df;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.login-btn:hover {
+  background: #66c0f4;
+  color: #0b141c;
+}
+
+.logout-btn {
+  font-family: inherit;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  background: #5a2a2a;
+  color: #c6d4df;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.logout-btn:hover {
+  background: #f46666;
+  color: #0b141c;
 }

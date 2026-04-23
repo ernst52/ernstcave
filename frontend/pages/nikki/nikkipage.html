@@ -15,10 +15,25 @@
       <!-- MAIN CONTENT -->
       <div class="main-layout">
         <section class="content">
-          <h1 id="title">Nikki</h1>
-          <div class="nikkicontent">
-            <div id="nikkientry" class="markdown-body">Loadingg</div>
+          <div class="content-header">
+             <h1 id="content-title">Nikki</h1>
+             <button class="add-entry-btn" id="entry-edit-button" style="display: none">
+                <i data-lucide="pencil"></i>
+             </button>
+          </div>
+
+          <div class="nikkicontent" id="nikki-content">
+            <div class="inner">
+               <div id="nikkientry" class="markdown-body">Loadingg</div>
+            </div>
             <div class="errorDisplay"></div>
+          </div>
+          
+          <!-- TUFF EDIT -->
+          <textarea  a name="nikki_content" class="content-edit" id="edit-content" ></textarea>
+          <div class="edit-btn-wrappers" id="edit-button-wrappers" >
+            <button type="button" class="edit-save-btn" id="edit-confirm-button">Confirm</button>
+            <button type="button" class="edit-cancel-btn" id="edit-cancel-button">Cancel</button>
           </div>
         </section>
         <div class="nav-bar">
@@ -29,11 +44,40 @@
           </div>
         </div>
       </div>
+
+       <!-- LOGIN FORM -->
+      <button class="login-toggle-btn" id="login-toggle" title="Login">
+        <i data-lucide="key-round"></i>
+      </button>
+
+      <div class="login-box" id="funny-box">
+        <h2>Who tf are you?</h2>
+
+        <input
+          type="text"
+          placeholder="Username"
+          autocomplete="off"
+          id="loginUsername"
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          autocomplete="off"
+          id="loginPassword"
+        />
+
+        <button class="login-btn" id="login-button">Login</button>
+        <button class="logout-btn" id="logout-button" style="display: none">
+          Logout
+        </button>
+      </div>
      
     </main>
-     <h1><a href="nikki.html" id="back">GO BACK</a></h1>
+    <h1><a href="nikki.html" id="back">GO BACK</a></h1>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="../../js/nikkipage.js"></script>
      <!-- soon npm install marked -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
   </body>
 </html>

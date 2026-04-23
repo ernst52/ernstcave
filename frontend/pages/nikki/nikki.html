@@ -168,6 +168,45 @@
           <button type="button" class="entry-submit-btn" id="entry-submit-button">Add</button>
         </form>
       </div>
+
+      <!-- EDIT FORM -->
+        <div class="edit-form-overlay" id="edit-overlay-id">
+        <form class="edit-form-box">
+          <div class = form-box-header>
+            <h2>Edit Entry</h2>
+            <button type="button" class="form-close-btn" id="edit-close-button">
+              <i data-lucide="square-x"></i>
+            </button>
+          </div>
+      
+          <label>Title</label>
+          <input type="text" name="title" id="edit-title"/>
+
+          <label>Preview</label>
+          <input type="text" name="preview" id="edit-preview"/>
+
+          <label>Tags</label>
+          <input type="text" name="tags" id="edit-tags"/>
+
+          <button type="button" class="entry-submit-btn" id="edit-submit-button">Save</button>
+        </form>
+      </div>
+
+      <!-- DELETE CONFIRM -->
+        <div class="delete-overlay" id="delete-overlay-id">
+        <form class="delete-confirm-box">
+          <div class = delete-confirm-header>
+            <h2>Are you sure?</h2>
+          </div>
+          
+          <div class="del-btn-wrappers">
+            <button type="button" class="entry-delete-btn" id="delete-confirm-button">Confirm</button>
+            <button type="button" class="delete-cancel-btn" id="delete-cancel-button">Cancel</button>
+          </div>
+          
+        </form>
+      </div>
+
     </main>
 
     <!-- CARD SAMPLE
