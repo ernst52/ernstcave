@@ -32,6 +32,7 @@ async function init() {
   //Make async functions load in order
   await loadNikki(slug); // Pass these guys down when first load so it knews the context
   maxJour = await getMaxJour();
+  console.log(`maxjour: ${maxJour}`);
   updateNavBtn(jourNum); // Pass these guys down when first load so it knews the context
   isLoggedIn = await checkAuth();
   console.log(`locked-in: ${isLoggedIn}`);
@@ -57,30 +58,57 @@ async function checkAuth() {
 const editContentBtn = document.getElementById("entry-edit-button");
 const saveEditBtn = document.getElementById("edit-confirm-button");
 const cancelEditBtn = document.getElementById("edit-cancel-button");
-const editContent = document.getElementById("edit-content")
+const nikkiContent = document.getElementById("nikki-content");
+const editContent = document.getElementById("edit-content");
+const editButtons = document.getElementById("edit-button-wrappers")
 
 // TUFF EDIT //
-function openEdit(realNikki) {
-  document.getElementById("nikki-content").classList.toggle("open");
+function openEdit(nikki_content, slug) {
+  nikkiContent.classList.toggle("open");
   editContent.classList.toggle("open");
-  document.getElementById("edit-button-wrappers").classList.toggle("open");
+  editButtons.classList.toggle("open");
 
-  editContent.value = realNikki;
-  saveEditBtn.onclick = () => {
+  editContent.value = nikki_content;
+  saveEditBtn.onclick = async () => {
     const savedContent = editContent.value;
-    patchEdit(savedContent);
-  }
+    await patchEdit(savedContent, slug);
+  };
 }
 // Cancel edit
 cancelEditBtn.addEventListener("click", () => {
-  document.getElementById("nikki-content").classList.toggle("open");
-  document.getElementById("edit-content").classList.toggle("open");
-  document.getElementById("edit-button-wrappers").classList.toggle("open");
+  nikkiContent.classList.toggle("open");
+  editContent.classList.toggle("open");
+  editButtons.classList.toggle("open");
 });
 
 //PATCH edit
-async function patchEdit(savedContent) {
-  console.log(savedContent);
+async function patchEdit(savedContent, slug) {
+  try {
+    const res = await fetch(`http://localhost:5000/api/nikki/${slug}`, {
+      method: "PATCH",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ nikki_content: savedContent }), // Wrap it like this since you didn't pass object down
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data?.error || `Response status: ${res.status}`);
+    }
+
+    console.log(data);
+    console.log(data.message);
+    loadNikki(slug);
+    nikkiContent.classList.toggle("open");
+    editContent.classList.toggle("open");
+    editButtons.classList.toggle("open");
+
+  } catch (err) {
+    displayError(err.message);
+  }
 }
 
 // LOGIN STUFF //
@@ -173,26 +201,28 @@ async function loadNikki(slug) {
     const dataLol = await res.json();
     const data = dataLol.data;
     const nikki = data.nikki_content;
+    const currentSlug = data.slug
 
+    console.log(`current slug: ${currentSlug}`)
     nikkientry.innerHTML = marked.parse(nikki);
-    const varNikki = nikki;
 
     editContentBtn.onclick = () => {
-       openEdit(varNikki);
+      openEdit(nikki, currentSlug);
     };
   } catch (err) {
     displayError(err.message);
   }
 }
 
-async function getMaxJour() {
+/* LEGACY
+async function getMaxeJour() {
   try {
-    /* LEGACY
+    // LEGACY 
     const res = await fetch("../../../content/nikki.json");
     if (!res.ok) throw new Error("JSON not found LOL");
     const data = await res.json();
     const entries = data.entries;
-    */
+   // 
     const res = await fetch("http://localhost:5000/api/nikki", {
       credentials: "include",
     });
@@ -206,6 +236,26 @@ async function getMaxJour() {
     const max = Math.max(
       ...jourEntries.map((e) => parseInt(e.slug.replace("jour", ""))),
     );
+    // For this if confuse, example below.
+    // const mapExample = entries.map((e) => parseInt(e.slug.replace("jour", "")));
+    // This will transform each entires and you get result like [ 1, 5, 12, 3, 20 ]
+    // Then const max = Math.max(...mapExample) --> Gets the highest number in mapExample array!
+    return max;
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+*/
+
+async function getMaxJour() {
+  try {
+    const res = await fetch("http://localhost:5000/api/nikki/maxslug", {
+      credentials: "include",
+    });
+    if (!res.ok) throw new Error("Data not found LOL");
+    const dataLol = await res.json();
+    const max = dataLol.data;
+
     return max;
   } catch (err) {
     console.log(err.message);

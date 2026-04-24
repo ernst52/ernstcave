@@ -2,7 +2,7 @@
 import fs from 'fs/promises'; // It's for read/write files
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { fetchAllNikkis, fetchNikkiBySlug, serviceCreateNikki, serviceUpdateNikki, serviceDeleteNikki } from '../services/nikkiService.js';
+import { fetchAllNikkis, fetchNikkiBySlug, serviceCreateNikki, serviceUpdateNikki, serviceDeleteNikki, fetchMaxNikki, serviceUpdateContent } from '../services/nikkiService.js';
 import console from 'console';
 
 //For __dirname
@@ -59,6 +59,21 @@ export async function getOneNikki (req, res, next) {
     }
 }
 
+// Get max
+export async function getMaxNikki (req, res, next) {
+    try {
+        const maxNikki = await fetchMaxNikki();
+
+        console.log('Max nikki loaded')
+        res.status(200).json({
+            success: true,
+            data: maxNikki
+        });
+    } catch(err) {
+        next(err);
+    }
+}
+
 // POST
 export async function conCreateNikki (req, res, next) {
     try {
@@ -94,6 +109,28 @@ export async function conUpdateNikki (req, res, next) {
         });
     } catch (err) {
         if (err.message === "Entry does not exist!") {
+            err.status = 400;
+        }
+        next(err);
+    }
+}
+
+// PATCH
+export async function conUpdateContent (req, res, next) {
+    try {
+        const { slug } = req.params;
+        const { nikki_content } = req.body;
+        const updateContent = await serviceUpdateContent(nikki_content, slug);
+
+        console.log('Content sucessfully updated')
+        res.status(200).json({
+            success: true,
+            message: 'Content sucessfully updated',
+            data: updateContent
+        });
+
+    } catch (err) {
+         if (err.message === "Entry does not exist!") {
             err.status = 400;
         }
         next(err);

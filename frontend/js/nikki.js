@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
   // Get maxjour for submit btn
   let maxJour = await getMaxJour();
   // Submit btn
-  formSubmitBtn.addEventListener("click", () => {
+  formSubmitBtn.addEventListener("click", async () => {
     // vars
     const slug = `jour${maxJour+1}`
     const title = formTitle.value;
@@ -82,31 +82,24 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
       .filter(tag => tag.length > 0); // removes empty strings if user types "dev,,test"
     const nikki_content =  formContent.value;
 
-    postForm({ slug, title, create_date, preview, tags, nikki_content});
+    await postForm({ slug, title, create_date, preview, tags, nikki_content});
   });
   
   // Get maxjour
   async function getMaxJour() {
   try {
-    const res = await fetch('http://localhost:5000/api/nikki', { credentials: 'include' })
-    if (!res.ok) throw new Error("Data not found LOL")
+    const res = await fetch("http://localhost:5000/api/nikki/maxslug", {
+      credentials: "include",
+    });
+    if (!res.ok) throw new Error("Data not found LOL");
     const dataLol = await res.json();
-    const entries = dataLol.data;
-    const jourEntries = entries.filter( // Filter out entires that doesn't contains jourX
-      (e) => e.slug && e.slug.startsWith("jour"),
-    );
-    // Something to keep in mind for later this could be a dedicated endpoint like GET /api/nikki/count or Postgres could just return MAX(nikki_id) directly. 
-    const max =  Math.max(
-      ...jourEntries.map((e) => parseInt(e.slug.replace("jour", ""))),
-    ); // For this if confuse, example below.
-    // const mapExample = entries.map((e) => parseInt(e.slug.replace("jour", "")));
-    // This will transform each entires and you get result like [ 1, 5, 12, 3, 20 ]
-    // Then const max = Math.max(...mapExample) --> Gets the highest number in mapExample array!
+    const max = dataLol.data;
+
     return max;
   } catch (err) {
     console.log(err.message);
   }
-}
+  } 
 
   // POST form
   async function postForm(formData) {
@@ -128,8 +121,8 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
 
       console.log(data);
       console.log(data.message);
-      window.location.reload(); 
-
+      loadNikkicards(isLoggedIn);
+      formMenuOverlay.classList.toggle("open");
     } catch(err) {
       displayError(err.message);
     }
@@ -158,13 +151,13 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
     editTags.value = entry.tags;
 
     // saveEditBtn.addEventListener("click", () => { }) Don't fucking to it, it'll just stack the evenlistender pile so you're updating the previous one too
-    saveEditBtn.onclick = () => {
+    saveEditBtn.onclick = async () => {
       const title = editTitle.value;
       // const slug = entry.slug you DON'T send it down, joi won't allow and const { slug } = req.params; in controller already knew it
       const preview = editPreview.value;
       const tags = editTags.value.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0);
 
-      putEdit(entry.slug, { title, preview, tags });
+      await putEdit(entry.slug, { title, preview, tags });
     };
   };
 
@@ -188,8 +181,9 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
 
       console.log(data);
       console.log(data.message);
-      window.location.reload(); 
-
+      loadNikkicards(isLoggedIn);
+      EditMenuOverlay.classList.toggle("open");
+      
     } catch(err) {
       displayError(err.message);
     }
@@ -207,8 +201,8 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
   function openDeleteConfirm (entry){
     deleteConfirmOverlay.classList.toggle("open");
 
-    confirmDeleteBtn.onclick = () => {
-      deleteEntry(entry.slug);
+    confirmDeleteBtn.onclick = async () => {
+      await deleteEntry(entry.slug);
     }
   }
 
@@ -228,7 +222,8 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
 
       console.log(data);
       console.log(data.message);
-      window.location.reload(); 
+      loadNikkicards(isLoggedIn);
+      deleteConfirmOverlay.classList.toggle("open");
 
     } catch(err) {
       displayError(err.message);
@@ -333,7 +328,6 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
       if (!res.ok) throw new Error("Nikkis not found LOL");
       const dataLol = await res.json();
       const fullEntries = dataLol.data;
-      console.log(fullEntries); // Test
 
       // TAG AND SORT FILTER!!!
       let activeTag = "all";

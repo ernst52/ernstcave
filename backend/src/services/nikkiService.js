@@ -1,5 +1,5 @@
 // This is where business logic lives!! Like y'know main logic, not in controller, controller only for http stuff
-import { getAllNikkis, getNikkiBySlug, createNikki, updateNikki, deleteNikki } from "../models/nikkiModel.js";   
+import { getAllNikkis, getNikkiBySlug, createNikki, updateNikki, deleteNikki, getMaxNikkiSlug, updateContent } from "../models/nikkiModel.js";   
 
 // GET
 export async function fetchAllNikkis() {
@@ -8,6 +8,11 @@ export async function fetchAllNikkis() {
 
 export async function fetchNikkiBySlug(slug) {
     return await getNikkiBySlug(slug);
+}
+
+// Get max
+export async function fetchMaxNikki() {
+    return await getMaxNikkiSlug();
 }
 
 // POST
@@ -25,6 +30,16 @@ export async function serviceUpdateNikki(title, preview, tags, slug) {
     const checkSlugExists = await fetchNikkiBySlug(slug);
     if (checkSlugExists) {
         return await updateNikki(title, preview, tags, slug);
+    } else {
+        throw new Error("Entry does not exist!")
+    };
+}
+
+// PATCH
+export async function serviceUpdateContent(nikki_content, slug) {
+    const checkSlugExists = await fetchNikkiBySlug(slug);
+    if (checkSlugExists) {
+        return await updateContent(nikki_content, slug);
     } else {
         throw new Error("Entry does not exist!")
     };
