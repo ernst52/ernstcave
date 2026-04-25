@@ -84,6 +84,92 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
 
     await postForm({ slug, title, create_date, preview, tags, nikki_content});
   });
+
+  // Preview form
+  const writeTab = document.getElementById("write-tab");
+  const previewTab = document.getElementById("preview-tab");
+  const formPreviewRender = document.getElementById("form-preview-render");
+
+  writeTab.addEventListener("click", () => {
+    formContent.classList.remove("hidden");
+    formPreviewRender.classList.add("hidden");
+    writeTab.classList.add("active");
+    previewTab.classList.remove("active");
+  });
+
+  previewTab.addEventListener("click", () => {
+    formPreviewRender.innerHTML = marked.parse(formContent.value);
+    formContent.classList.add("hidden");
+    formPreviewRender.classList.remove("hidden");
+    previewTab.classList.add("active");
+    writeTab.classList.remove("active");
+  });
+
+  // Add Image
+  const attachImageBtn = document.getElementById("attach-image-btn");
+  const ImageInput = document.getElementById("image-input");
+
+  // add via button
+  attachImageBtn.addEventListener("click", () => {
+    ImageInput.click();
+  })
+
+  ImageInput.addEventListener("change", () => { // change event won't stack like addEventListener does 
+      const file = ImageInput.files[0];
+      if (!file) return
+      uploadImage(file);
+  })
+
+  // add via pasting
+  formContent.addEventListener("paste", (event) => {
+      const items = event.clipboardData.items;
+      
+      for (const item of items) { // Loop incase there's multiplie items
+        if (item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          uploadImage(file);
+        } else if (item.type === "text/plain"){ // Idk why I added this, just in case I guess? It didn't work anyways
+          item.getAsString((text) => {
+            if (text.match(/\.(jpg|jpeg|png|gif|webp)/i)) {
+              const start = formContent.selectionStart;
+              const end = formContent.selectionEnd;
+              formContent.setRangeText(`<img src="${text}" style="width: 50%">`, start, end, 'end');
+              event.preventDefault(); 
+            }
+          })
+        }
+      }
+  })
+
+  // POST image
+  async function uploadImage (file) {
+    const imageData = new FormData();
+    imageData.append("image", file);
+    try {
+      const res = await fetch('http://localhost:5000/api/upload/nikki', {
+        method: "POST",
+        credentials: 'include',
+        // no Content-Type header needed, the browser sets it automatically for multipart
+        body: imageData
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data?.error || `Response status: ${res.status}`)
+      }
+
+      console.log(data);
+      console.log(data.message);
+
+      const start = formContent.selectionStart;
+      const end = formContent.selectionEnd;
+      formContent.setRangeText(`<img src="${data.data}" style="width: 50%">`, start, end, 'end');
+
+    } catch(err) {
+      displayError(err.message);
+    }
+  }
   
   // Get maxjour
   async function getMaxJour() {

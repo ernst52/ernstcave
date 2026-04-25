@@ -541,6 +541,65 @@ img {
   outline: none;
 }
 
+.content-tabs {
+  position: relative;
+  display: flex;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.content-tab {
+  font-family: inherit;
+  padding: 5px 12px;
+  border: 1px solid #3d6680;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  background: #0f1a24;
+  color: #8aa4b8;
+  cursor: pointer;
+}
+.content-tab.active {
+  background: #2a3f5a;
+  color: #c6d4df;
+}
+.content-preview {
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #3d6680;
+  background: #0f1a24;
+  color: #c6d4df;
+  overflow-y: auto;
+  height: 450px;
+  font-size: .95em;
+}
+.hidden { display: none; }
+
+.add-image-btn {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #c6d4df;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-image-btn:hover {
+  color: rgb(33, 223, 33);
+}
+
+.markdown-body {
+  font-family: 'Exo 2' !important;
+  background: transparent !important;
+  background: #0f1a24 !important;
+  font-size: .95em !important;
+}
+
+.markdown-body p{
+  text-indent: 2em;
+  color: rgb(214, 218, 223);
+}
+
 .form-box textarea {
   margin-bottom: 5px;
   font-size: .95em;

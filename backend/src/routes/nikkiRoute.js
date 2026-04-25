@@ -25,5 +25,4 @@ router.patch('/:slug', authMiddleware, conUpdateContent);
 // DELETE
 router.delete('/:slug', authMiddleware, conDeleteNikki);
 
-
 export default router;

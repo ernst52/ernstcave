@@ -6,6 +6,7 @@
     <title>Nikki</title>
     <link rel="stylesheet" href="../../css/nikki.css" />
     <link href="https://fonts.googleapis.com/css2?family=Exo+2&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css/github-markdown.min.css">
   </head>
   <body>
     <main class="layout">
@@ -163,9 +164,20 @@
           <input type="text" name="tags" placeholder="example: dev,learning" id="form-tags"/>
 
           <label>Content</label>
+          <div class="content-tabs">
+            <button type="button" class="content-tab active" id="write-tab">Write</button>
+            <button type="button" class="content-tab" id="preview-tab">Preview</button>
+            <button type="button" class="add-image-btn" id="attach-image-btn">
+              <i data-lucide="image-plus"></i>
+            </button>
+          </div>
           <textarea name="nikki_content" placeholder="Write whatever" id="form-content"></textarea>
+          <div class="content-preview hidden markdown-body" id="form-preview-render">
+          </div>
 
           <button type="button" class="entry-submit-btn" id="entry-submit-button">Add</button>
+          <!--Image input-->
+          <input type="file" id="image-input" accept="image/*" style="display:none">
         </form>
       </div>
 
@@ -239,6 +251,7 @@
           </div>
     -->
     <script src="../../js/nikki.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
       lucide.createIcons();

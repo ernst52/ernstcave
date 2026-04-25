@@ -25,3 +25,7 @@ coverage/
 
 # PostgreSQL
 *.sql
+
+# Data folders
+content/
+uploads/

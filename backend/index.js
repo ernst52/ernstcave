@@ -9,6 +9,7 @@ import pool from './src/config/db.js'; // Pool, so every request won't opens a b
 // With this app starts → pool opens 10 connections and keeps them ready
 import nikkiRouter from './src/routes/nikkiRoute.js' // It literally said it, from route so you don't have to spam app.get, app.post here
 import adminRouter from './src/routes/adminRoute.js'
+import uploadRouter from './src/routes/uploadRoute.js'
 import { errorHandler } from './src/middleware/errorHandler.js';
 
 /* Exmaple if we didn't use route
@@ -41,6 +42,12 @@ app.use('/api/nikki', nikkiRouter); // Calling in route
 // Admin
 app.use('/api/admin', adminRouter);
 
+// Upload
+app.use('/api/upload', uploadRouter);                
+app.use('/uploads', express.static('uploads')); // Static because the images are just files sitting on your server's filesystem.
+//  Without express.static, Express doesn't know how to serve them, a request to http://localhost:5000/uploads/images/nikki/DNB.jpg would just return 404.
+
+// Error handler
 app.use(errorHandler);
 
 //DB connection test
