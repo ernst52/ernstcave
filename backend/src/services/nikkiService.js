@@ -1,5 +1,9 @@
 // This is where business logic lives!! Like y'know main logic, not in controller, controller only for http stuff
-import { getAllNikkis, getNikkiBySlug, createNikki, updateNikki, deleteNikki, getMaxNikkiSlug, updateContent } from "../models/nikkiModel.js";   
+import { getAllNikkis, getNikkiBySlug, createNikki, updateNikki, deleteNikki, getMaxNikkiSlug, updateContent } from "../models/nikkiModel.js"; 
+import fs from 'fs/promises';
+import path from 'path';
+import { fileURLToPath } from 'url';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // GET
 export async function fetchAllNikkis() {
@@ -47,12 +51,39 @@ export async function serviceUpdateContent(nikki_content, slug) {
 
 // DELETE
 export async function serviceDeleteNikki(slug) {
-    const checkSlugExists = await fetchNikkiBySlug(slug);
-    if (checkSlugExists) {
-        return await deleteNikki(slug)
-    } else {
-        throw new Error("Entry does not exist!")
-    };
+    const entry = await fetchNikkiBySlug(slug);
+    if (!entry) throw new Error("Entry does not exist!")
+    
+    // Delete existing images
+    const content = entry.nikki_content;
+    const regex = /<img[^>]+src="([^"]+)"/g;
+    const matches = [...content.matchAll(regex)];
+    const imageLink = matches.map(m => m[1]); 
+
+    /* it works but doesn't integrate with async/await. Errors are handled separately in the callback. Which is different. Use method below.
+    imageLink.forEach((file) => {
+        let filename = path.basename(file);
+        const filePath = path.join(__dirname, `../../uploads/images/nikki/${filename}`);
+
+        fs.unlink(filePath, (err) => {
+            if (err) console.error(err);
+        });
+    })
+    */
+
+     for (const file of imageLink) {
+        const filename = path.basename(file);
+        const filePath = path.join(__dirname, `../../uploads/images/nikki/${filename}`);
+        try {
+            await fs.unlink(filePath);
+        } catch(err) {
+            console.warn(`File not found, skipping: ${filename}`);
+        }
+    }
+
+
+    return await deleteNikki(slug)
+    
 }
 
 /*
