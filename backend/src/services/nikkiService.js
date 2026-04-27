@@ -41,12 +41,36 @@ export async function serviceUpdateNikki(title, preview, tags, slug) {
 
 // PATCH
 export async function serviceUpdateContent(nikki_content, slug) {
-    const checkSlugExists = await fetchNikkiBySlug(slug);
-    if (checkSlugExists) {
-        return await updateContent(nikki_content, slug);
-    } else {
-        throw new Error("Entry does not exist!")
-    };
+    const entry = await fetchNikkiBySlug(slug);
+    if (!entry) throw new Error("Entry does not exist!")
+    
+    // fetch image
+    const content = entry.nikki_content;
+    const regex = /<img[^>]+src="([^"]+)"/g;
+    const matches = [...content.matchAll(regex)];
+    const imageLink = matches.map(m => m[1]); 
+
+    // save
+    await updateContent(nikki_content, slug);
+    
+    // new
+    const updatedEntry = await fetchNikkiBySlug(slug);
+    const updatedContent = updatedEntry.nikki_content;
+    const updatedMatches = [...updatedContent.matchAll(regex)];
+    const updatedImageLink = updatedMatches.map(m => m[1]); 
+
+    const removedImages = imageLink.filter(url => !updatedImageLink.includes(url));
+    for (const file of removedImages) {
+        const filename = path.basename(file);
+        const filePath = path.join(__dirname, `../../uploads/images/nikki/${filename}`);
+        try {
+            await fs.unlink(filePath);
+        } catch(err) {
+            console.warn(`File not found, skipping: ${filename}`);
+        }
+    }
+
+    return updatedEntry // It's returning whole ass data same as updateContent(nikki_content, slug); so no worries
 }
 
 // DELETE
@@ -71,7 +95,7 @@ export async function serviceDeleteNikki(slug) {
     })
     */
 
-     for (const file of imageLink) {
+    for (const file of imageLink) {
         const filename = path.basename(file);
         const filePath = path.join(__dirname, `../../uploads/images/nikki/${filename}`);
         try {

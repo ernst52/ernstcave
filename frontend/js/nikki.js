@@ -143,8 +143,9 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
 
   // POST image
   async function uploadImage (file) {
-    const imageData = new FormData();
-    imageData.append("image", file);
+    const imageData = new FormData(); // creates an empty form like HTML form then put image data inside
+    imageData.append("image", file); // The "image" string here matches the "image" in upload.single("image") in uploadRoute. 
+    // That's how multer knows which field to look for in the multipart request. If you had named it formData.append("photo", file) you'd need upload.single("photo") instead. 
     try {
       const res = await fetch('http://localhost:5000/api/upload/nikki', {
         method: "POST",

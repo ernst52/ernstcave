@@ -9,7 +9,7 @@ const nikkiImgStorage = multer.diskStorage({
     },
     filename: (req, file, cb) => {
         console.log(file)
-        cb(null, `${Date.now()}-${file.originalname}`);
+        cb(null, `${Date.now()}-${file.originalname}`); // null is just err placeholder cb(error, result)
     }
 })
 
