@@ -31,12 +31,27 @@
           </div>
           
           <!-- TUFF EDIT -->
-          <textarea  a name="nikki_content" class="content-edit" id="edit-content" ></textarea>
+          <div class= "edit-wrap" id="edit-content">
+           <div class="content-tabs">
+             <button type="button" class="content-tab active" id="write-tab">Write</button>
+             <button type="button" class="content-tab" id="preview-tab">Preview</button>
+             <button type="button" class="add-image-btn" id="attach-image-btn">
+               <i data-lucide="image-plus"></i>
+             </button>
+            </div>
+            <textarea name="nikki_content" placeholder="Write whatever" class="content-edit" id="edit-in-content"></textarea>
+            <div class="content-preview hidden markdown-body" id="form-preview-render"></div>
+            <!--Image input-->
+            <input type="file" id="image-input" accept="image/*" style="display:none">
+          </div>
+      
           <div class="edit-btn-wrappers" id="edit-button-wrappers" >
             <button type="button" class="edit-save-btn" id="edit-confirm-button">Confirm</button>
             <button type="button" class="edit-cancel-btn" id="edit-cancel-button">Cancel</button>
           </div>
         </section>
+
+        <!-- NAV BAR -->
         <div class="nav-bar">
           <div class="nav-btnList">
             <button class ="nav-btn" type="button" id="previous">←</button>

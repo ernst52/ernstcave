@@ -141,6 +141,22 @@ document.addEventListener("DOMContentLoaded", async () => { // Here from isLogge
       }
   })
 
+  // add via drag n drop
+  const dropArea = document.getElementById("form-content");
+  // Don't follow the jeet and do foreach, id element won't work on foreach
+
+  // Do this so when you drag in it won't be "🛇"
+  dropArea.addEventListener("dragover", (event) => {
+    event.preventDefault();
+  })
+
+  dropArea.addEventListener("drop", (event) => {
+    const file = event.dataTransfer.files[0]; // Don't need item.getAsFile() here, you already have the file from dataTransfer.files[0]
+    if (file && file.type.startsWith("image/")) {
+      uploadImage(file);
+    }
+  })
+  
   // POST image
   async function uploadImage (file) {
     const imageData = new FormData(); // creates an empty form like HTML form then put image data inside
