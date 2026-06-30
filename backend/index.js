@@ -23,7 +23,7 @@ app.get('/', (req, res) =>{
 // CONFIGS
 dotenv.config(); // Loads env file into process.env
 const app = express(); // Using express
-app.use(express.static('../frontend')); // FOR NOW
+app.use(express.static('../frontend')); // FOR NOW, also btw this one let you see the frontend stuff
 app.use(helmet()); // It just quietly sets secure HTTP headers on every response.
 app.use(morgan('dev')); // For logging every request with method, path, status code and response time.
 app.use(express.json()); // For turning fetched json into readable chunks used to be const bodyParser = require('body-parser'); but that's ancient
