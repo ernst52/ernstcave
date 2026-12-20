@@ -6,9 +6,6 @@ import { authMiddleware } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-// GET
-router.get('/', getAdmins);
-
 // POST
 router.post('/', validate(loginAdmin), conLoginAdmin);
 router.get('/verify', authMiddleware, verifyAdmin);
