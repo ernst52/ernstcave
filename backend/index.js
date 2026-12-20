@@ -45,7 +45,7 @@ app.use('/api/admin', adminRouter);
 
 // Upload
 app.use('/api/upload', uploadRouter);                
-app.use('/uploads', authMiddleware, express.static('uploads')); // Static because the images are just files sitting on your server's filesystem.
+app.use('/uploads', express.static('uploads')); // Static because the images are just files sitting on your server's filesystem.
 //  Without express.static, Express doesn't know how to serve them, a request to http://localhost:5000/uploads/images/nikki/DNB.jpg would just return 404.
 
 // Error handler
